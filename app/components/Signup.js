@@ -54,7 +54,7 @@ const Signup = () => {
           autoClose: 2000,
         });
       } else {
-        toast.success("Account created! Redirecting to login...", {
+        toast.success("Account created ! ", {
           position: "top-right",
           autoClose: 1500,
         });
@@ -63,7 +63,7 @@ const Signup = () => {
         }, 1500);
       }
     } catch {
-      toast.error("An error occurred. Please try again later.", {
+      toast.error("Error occurred try again later.", {
         position: "top-right",
         autoClose: 2000,
       });
