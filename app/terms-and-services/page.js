@@ -5,13 +5,13 @@ export const metadata = {
   description:
     "Read Trimify's Terms & Services. Understand the rules, user obligations, and policies for using Trimify services safely and responsibly.",
   alternates: {
-    canonical: "https://www.trimy.me/terms-and-services",
+    canonical: "https://trimy.me/terms-and-services",
   },
   openGraph: {
     title: "Terms & Services | Trimify",
     description:
       "Official Terms & Services of Trimify. Learn about user obligations, rules, and policies for using Trimify services.",
-    url: "https://www.trimy.me/terms-and-services",
+    url: "https://trimy.me/terms-and-services",
     siteName: "Trimify",
     type: "website",
   },
@@ -37,11 +37,11 @@ const TermsPage = () => {
     name: "Terms & Services",
     description:
       "Official Terms & Services of Trimify. Learn about user obligations, rules, and policies for using Trimify services.",
-    url: "https://www.trimy.me/terms-and-services",
+    url: "https://trimy.me/terms-and-services",
     publisher: {
       "@type": "Organization",
       name: "Trimify",
-      url: "https://www.trimy.me",
+      url: "https://trimy.me",
     },
     inLanguage: "en",
   });

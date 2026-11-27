@@ -25,21 +25,21 @@ export const metadata = {
   icons: {
     icon: "/favicon.png",
   },
-  metadataBase: new URL("https://www.trimy.me"),
+  metadataBase: new URL("https://trimy.me"),
   alternates: {
-    canonical: "https://www.trimy.me",
+    canonical: "https://trimy.me",
     languages: {
-      "en": "https://www.trimy.me/",
-      "en-US": "https://www.trimy.me/",
-      "en-GB": "https://www.trimy.me/",
-      "x-default": "https://www.trimy.me/",
+      "en": "https://trimy.me/",
+      "en-US": "https://trimy.me/",
+      "en-GB": "https://trimy.me/",
+      "x-default": "https://trimy.me/",
     },
   },
   openGraph: {
     title: "Free URL Shortener with Custom aliases, UTM Building & Analytics | Trimify",
     description:
       "Trimify is a powerful free URL shortener that lets you create custom short links,add password protection to Links,build UTM,track clicks with real‑time analytics, generate QR codes, and manage links easily. Trusted by marketers and businesses for branding and performance.",
-    url: "https://www.trimy.me",
+    url: "https://trimy.me",
     siteName: "Trimify - Free URL Shortener",
     images: [
       {
@@ -69,7 +69,7 @@ export default function Home() {
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "@id": "https://www.trimy.me/#software",
+        "@id": "https://trimy.me/#software",
         "name": "Trimify",
         "operatingSystem": "All",
         "applicationCategory": "BusinessApplication",
@@ -82,50 +82,50 @@ export default function Home() {
       }, // Fixed: Added missing closing brace and comma
       {
         "@type": "Service",
-        "@id": "https://www.trimy.me/#service",
+        "@id": "https://trimy.me/#service",
         "name": "Free URL Shortener with Custom aliases, UTM Building & Analytics | Trimify",
         "provider": {
           "@type": "Organization",
           "name": "Trimify",
-          "url": "https://www.trimy.me/"
+          "url": "https://trimy.me/"
         },
         "description": "Trimify is a powerful free URL shortener that lets you create custom short links,add password protection to Links,build UTM,track clicks with real‑time analytics, generate QR codes, and manage links easily. Trusted by marketers and businesses for branding and performance.",
         "serviceType": "URL Shortening",
-        "url": "https://www.trimy.me/"
+        "url": "https://trimy.me/"
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://www.trimy.me/#breadcrumblist",
+        "@id": "https://trimy.me/#breadcrumblist",
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://www.trimy.me/"
+            "item": "https://trimy.me/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Sign Up to Trimify",
-            "item": "https://www.trimy.me/sign-up-to-trimify"
+            "item": "https://trimy.me/sign-up-to-trimify"
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": "Pricing",
-            "item": "https://www.trimy.me/pricing"
+            "item": "https://trimy.me/pricing"
           },
           {
             "@type": "ListItem",
             "position": 4,
             "name": "Blogs",
-            "item": "https://www.trimy.me/blog"
+            "item": "https://trimy.me/blog"
           },
           {
             "@type": "ListItem",
             "position": 5,
             "name": "Privacy Policy",
-            "item": "https://www.trimy.me/privacy-policy"
+            "item": "https://trimy.me/privacy-policy"
           }
         ]
       }

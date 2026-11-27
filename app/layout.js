@@ -68,23 +68,30 @@ export default function RootLayout({ children }) {
       className={`${roboto.variable} ${bree.variable} ${poppins.variable} ${inter.variable} ${spaceGrotesk.variable} ${bungee.variable}`}
     >
       <head>
-        <meta name="p:domain_verify" content="51adef505cfa5c693c3802397e72d16d" />
-        <link rel="icon" href="/favicon.png" type="image/png" />
+       <meta name="p:domain_verify" content="51adef505cfa5c693c3802397e72d16d"/> 
+       <link rel="icon" href="/favicon.png" type="image/png" />
+       <meta name="yandex-verification" content="856eed846c4fcea9" />
+       <meta name="google-adsense-account" content="ca-pub-6762794271004506" />   
+ 
+        
 
-        <Script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-JYDGEXZ9ZD"
-        />
-
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){window.dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-JYDGEXZ9ZD');
-          `}
-        </Script>
+        
       </head>
+  
+<Script
+  src={`https://www.googletagmanager.com/gtag/js?id=G-JYDGEXZ9ZD`}
+  strategy="afterInteractive"
+/>
+
+<Script id="google-analytics" strategy="afterInteractive">
+  {`
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    window.gtag = gtag;
+    gtag('js', new Date());
+    gtag('config', 'G-JYDGEXZ9ZD');
+  `}
+</Script>
       <body className="bg-[#FFFDF0] text-black selection:bg-[#FACC15] selection:text-black min-h-screen flex flex-col antialiased">
         <SpeedInsights />
         <Analytics />

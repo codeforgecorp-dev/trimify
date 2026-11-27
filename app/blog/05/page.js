@@ -15,9 +15,9 @@ export const metadata = {
   icons: {
     icon: "/favicon.ico", // favicon
   },
-  metadataBase: new URL("https://www.trimy.me"), // Replace with your domain later
+  metadataBase: new URL("https://trimy.me"), // Replace with your domain later
   alternates: {
-    canonical: "https://www.trimy.me/blog/05",
+    canonical: "https://trimy.me/blog/05",
   },
   openGraph: {
     title: "Use Case of URL Shorteners | Trimify-Blog",

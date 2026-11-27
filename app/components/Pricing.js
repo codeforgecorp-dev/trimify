@@ -20,7 +20,6 @@ const Pricing = () => {
 
   async function handleCheckout() {
     if (!Paddle) {
-      console.log("Paddle Not Initialized");
       return;
     }
     Paddle.Checkout.open({
@@ -30,7 +29,6 @@ const Pricing = () => {
         theme: "dark",
         successUrl: "https://trimy.me/sign-up-to-trimify",
         closeCallback() {
-          console.log("Checkout Close");
         },
       },
     });

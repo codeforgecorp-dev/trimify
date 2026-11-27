@@ -18,9 +18,9 @@ export const metadata = {
   icons: {
     icon: "/favicon.ico",
   },
-  metadataBase: new URL("https://www.trimy.me"),
+  metadataBase: new URL("https://trimy.me"),
   alternates: {
-    canonical: "https://www.trimy.me/blog",
+    canonical: "https://trimy.me/blog",
   },
   openGraph: {
     title: "Famous and Helpful BLOGS | Trimify-Blog",
@@ -46,16 +46,7 @@ export const metadata = {
 };
 
 const articles = [
-  {
-    num: "01",
-    title: "Capcut Pro Download For Free",
-    snippet: "Comprehensive guide to unlocking creative editing tools and resources for your video workflows.",
-    href: "/blog/capcut-premium-for-free_06",
-    image: "/Capcut-pro.png",
-    author: "Trimify Owner",
-    tag: "TUTORIAL",
-    tagColor: "bg-[#FACC15] text-black",
-  },
+
   {
     num: "02",
     title: "Top 5 Best URL Shorteners 2025",

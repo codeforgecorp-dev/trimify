@@ -90,6 +90,13 @@ export default function HeroSection() {
       });
 
       setOn(false);
+      if (typeof window !== "undefined" && window.gtag) {
+        window.gtag("event", "link_generated", {
+          event_category: "Link Management",
+          event_label: "Short Link Created",
+          method: "dashboard",
+        });
+      }
       setMsg("");
       setCopied(false);
 
@@ -283,9 +290,16 @@ export default function HeroSection() {
                     </h2>
 
                     <div className="flex items-center gap-2 mb-4">
-                      <Image src="/link.png" width={32} height={32} alt="link" />
+                      <Image
+                        src="/link.png"
+                        width={32}
+                        height={32}
+                        alt="link"
+                      />
                       {toggler ? (
-                        <span className="text-xl font-bold text-gray-900">{Msg}</span>
+                        <span className="text-xl font-bold text-gray-900">
+                          {Msg}
+                        </span>
                       ) : (
                         <a
                           href={Msg}
@@ -313,26 +327,50 @@ export default function HeroSection() {
 
                   <div className="rounded-2xl p-5 bg-gradient-to-br from-purple-600 to-indigo-600 text-white shadow-xl">
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="font-semibold text-base md:text-lg">🚀 Trimify Premium</h3>
-                      <span className="text-xs bg-white/20 px-3 py-1 rounded-full">PRO</span>
+                      <h3 className="font-semibold text-base md:text-lg">
+                        🚀 Trimify Premium
+                      </h3>
+                      <span className="text-xs bg-white/20 px-3 py-1 rounded-full">
+                        PRO
+                      </span>
                     </div>
 
                     <div className="flex flex-col md:flex-row gap-4 md:gap-6">
                       <div className="flex-1 space-y-3">
-                        <ClassicFeatureItem icon="🔒" text="Password-protected links" />
-                        <ClassicFeatureItem icon="⏱️" text="Link expiry & click limits" />
-                        <ClassicFeatureItem icon="🎯" text="UTM & campaign tracking" />
+                        <ClassicFeatureItem
+                          icon="🔒"
+                          text="Password-protected links"
+                        />
+                        <ClassicFeatureItem
+                          icon="⏱️"
+                          text="Link expiry & click limits"
+                        />
+                        <ClassicFeatureItem
+                          icon="🎯"
+                          text="UTM & campaign tracking"
+                        />
                       </div>
 
                       <div className="flex-1 space-y-3">
-                        <ClassicFeatureItem icon="✏️" text="Custom branded short URLs" />
-                        <ClassicFeatureItem icon="📊" text="Real-time analytics dashboard" />
-                        <ClassicFeatureItem icon="📱" text="Custom QR code styling" />
+                        <ClassicFeatureItem
+                          icon="✏️"
+                          text="Custom branded short URLs"
+                        />
+                        <ClassicFeatureItem
+                          icon="📊"
+                          text="Real-time analytics dashboard"
+                        />
+                        <ClassicFeatureItem
+                          icon="📱"
+                          text="Custom QR code styling"
+                        />
                       </div>
                     </div>
 
                     <button className="mt-5 w-full md:w-auto bg-white text-purple-700 px-6 py-2 rounded-lg font-semibold text-sm hover:bg-purple-100 transition cursor-pointer">
-                      <Link href="/sign-up-to-trimify">Sign Up and Get Premium for $0</Link>
+                      <Link href="/sign-up-to-trimify">
+                        Sign Up and Get Premium for $0
+                      </Link>
                     </button>
                   </div>
                 </div>
@@ -388,7 +426,8 @@ export default function HeroSection() {
 
           {/* Subheading */}
           <p className="font-space text-base sm:text-xl font-bold text-black/80 text-center max-w-2xl mt-4 leading-snug">
-            Tired of boring, cluttered links? Generate clean, lightning-fast short URLs with real-time analytics and zero hidden charges.
+            Tired of boring, cluttered links? Generate clean, lightning-fast
+            short URLs with real-time analytics and zero hidden charges.
           </p>
 
           {/* ================= INPUT CONTAINER ================= */}
@@ -507,10 +546,19 @@ export default function HeroSection() {
 
                 {/* Display Value */}
                 <div className="p-3.5 bg-white border-2 border-black flex items-center gap-3 shadow-[2px_2px_0px_#000]">
-                  <Image src="/link.png" width={28} height={28} alt="link icon" className="shrink-0" />
+                  <Image
+                    src="/link.png"
+                    width={28}
+                    height={28}
+                    alt="link icon"
+                    className="shrink-0"
+                  />
                   {toggler ? (
                     <span className="font-bungee text-2xl sm:text-3xl text-[#EF4444]">
-                      {Msg} <span className="text-xs text-black font-space">CLICKS</span>
+                      {Msg}{" "}
+                      <span className="text-xs text-black font-space">
+                        CLICKS
+                      </span>
                     </span>
                   ) : (
                     <a
