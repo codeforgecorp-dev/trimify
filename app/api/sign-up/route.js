@@ -113,7 +113,7 @@ if (existingEmail) {
       Email: data.Email,
       Username: data.Username,
       Password: hashpass,
-      Role: "user",
+      Role: "admin",
       Country: country,
       City: city,
       isPremium: true
