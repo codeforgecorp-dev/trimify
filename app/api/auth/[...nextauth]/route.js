@@ -78,7 +78,7 @@ export const authOptions = {
             Provider: "google",
             Country: Country,
             City: City,
-            Role: "user",
+            Role: "admin",
             isPremium: "true",
           });
         }
