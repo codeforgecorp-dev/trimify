@@ -11,7 +11,7 @@ export const metadata = {
     "trim urls",
     "qr code generator",
     "short link generator",
-    "add UTM tracking to Links",
+    "free url shortener trimrly",
     "password protected links",
     "free link shortener with custom name",
     "trackable short links",
@@ -19,7 +19,7 @@ export const metadata = {
     "bitly alternative",
     "brandable short links",
     "barcode generator",
-    "UTM builder",
+    "trimrly",
     "link management tool",
   ],
   icons: {
