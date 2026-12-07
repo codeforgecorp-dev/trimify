@@ -2,10 +2,12 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { Cookie, Check, X, ShieldAlert } from "lucide-react";
+import { useTheme } from "./ThemeContext";
 
 const COOKIE_KEY = "trimify_cookie_consent";
 
 const CookieConsent = () => {
+  const { isClassic } = useTheme();
   const [showBanner, setShowBanner] = useState(false);
   const [consent, setConsent] = useState(null);
 
@@ -34,6 +36,31 @@ const CookieConsent = () => {
   };
 
   if (!showBanner) return null;
+
+  if (isClassic) {
+    return (
+      <div className="fixed md:max-w-[800px] bottom-4 left-4 right-4 md:left-auto md:right-12 md:bottom-12 z-50 bg-white border border-gray-300 shadow-lg rounded-lg p-6 flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6">
+        <p className="text-gray-800">
+          We use cookies to enhance your experience, provide analytics, and secure your account.
+          You can accept or reject non-essential cookies.
+        </p>
+        <div className="flex gap-3">
+          <button
+            onClick={() => handleConsent(true)}
+            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition cursor-pointer"
+          >
+            Accept All
+          </button>
+          <button
+            onClick={() => handleConsent(false)}
+            className="px-4 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300 transition cursor-pointer"
+          >
+            Reject Non-Essential
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <aside

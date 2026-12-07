@@ -40,16 +40,9 @@ export async function POST(req) {
 
     // --- CASE B: TRANSACTION EVENTS ---
     if (eventType === "transaction.completed" || eventType === "transaction.canceled" || eventType === "transaction.payment_failed") {
-
-      // STEP 1: FETCH CUSTOMER EMAIL
-      console.log(data)
-      console.log(eventType)
       const customerID = data.customerId
-      console.log(customerID)
       const customerData = await fetchCustomerData(customerID)
-      console.log(customerData)
       const customerEmail = customerData.data.email
-      console.log(customerEmail)
       // STEP 2: PREPARE UPDATE
       const updateData = {
         transactionID: data.id,

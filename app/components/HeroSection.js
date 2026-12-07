@@ -20,8 +20,10 @@ import {
   ArrowRight,
   MousePointerClick,
 } from "lucide-react";
+import { useTheme } from "./ThemeContext";
 
 export default function HeroSection() {
+  const { isClassic } = useTheme();
   const [LongUrl, setLongUrl] = useState("");
   const [Msg, setMsg] = useState("");
   const [On, setOn] = useState(false);
@@ -88,6 +90,13 @@ export default function HeroSection() {
       });
 
       setOn(false);
+      if (typeof window !== "undefined" && window.gtag) {
+        window.gtag("event", "link_generated", {
+          event_category: "Link Management",
+          event_label: "Short Link Created",
+          method: "dashboard",
+        });
+      }
       setMsg("");
       setCopied(false);
 
@@ -184,6 +193,199 @@ export default function HeroSection() {
     </div>
   );
 
+  if (isClassic) {
+    const ClassicFeatureItem = ({ icon, text }) => (
+      <div className="flex items-center gap-3 bg-white/10 p-3 rounded-xl">
+        <span className="text-xl">{icon}</span>
+        <span className="text-sm text-purple-100">{text}</span>
+      </div>
+    );
+    return (
+      <>
+        <div className="App min-h-screen bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950">
+          <ToastContainer className={"pt-12"} />
+
+          <section className="bg-gradient-to-b from-purple-300 to-gray-900 flex flex-col items-center py-12 min-h-[60vh] w-full gap-4 p-2 md:p-8">
+            <h1 className="poppins-bold text-gray-600 text-4xl md:text-6xl text-center leading-tight mx-2">
+              Trimify - Trim Your Links, Boost Your Brand!
+            </h1>
+
+            <h2 className="inter-bold text-xl md:text-2xl text-gray-800 text-center">
+              Free URL Shortener with Advance features
+            </h2>
+
+            <div className="w-full mt-6 bg-white/80 backdrop-blur-md border border-white/40 rounded-2xl shadow-[0_20px_40px_-15px_rgba(0,0,0,0.3)] p-4 md:p-6 transition-all duration-300">
+              <div className="flex w-full overflow-hidden rounded-xl mb-4">
+                <button
+                  onClick={() => toggleSection("Shortener")}
+                  className={`w-1/2 py-3 md:py-4 text-lg md:text-xl font-semibold transition-all duration-300 cursor-pointer ${
+                    activeTab === "Shortener"
+                      ? "bg-slate-800 text-white"
+                      : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+                  }`}
+                >
+                  Shortener
+                </button>
+
+                <button
+                  onClick={() => toggleSection("Counter")}
+                  className={`w-1/2 py-3 md:py-4 text-lg md:text-xl font-semibold transition-all duration-300 cursor-pointer ${
+                    activeTab === "Counter"
+                      ? "bg-slate-800 text-white"
+                      : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+                  }`}
+                >
+                  Counter
+                </button>
+              </div>
+
+              {activeTab === "Shortener" && (
+                <div className="flex flex-col md:flex-row items-stretch gap-3">
+                  <input
+                    type="url"
+                    autoFocus
+                    autoComplete="on"
+                    value={LongUrl}
+                    onChange={(e) => setLongUrl(e.target.value)}
+                    placeholder="Paste your long URL here..."
+                    className="flex-1 px-4 py-4 rounded-xl border border-gray-300 text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-400/40 transition-all duration-200"
+                  />
+
+                  <button
+                    onClick={GenerateUrl}
+                    disabled={loading}
+                    className="px-6 py-4 rounded-xl text-white font-semibold cursor-pointer bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 shadow-lg hover:shadow-purple-400/40 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
+                  >
+                    Short Now
+                  </button>
+                </div>
+              )}
+
+              {activeTab === "Counter" && (
+                <div className="flex flex-col md:flex-row items-stretch gap-3">
+                  <input
+                    autoFocus
+                    type="text"
+                    value={ShortName}
+                    onChange={(e) => setShortName(e.target.value)}
+                    placeholder="Paste short name or short URL..."
+                    className="flex-1 px-4 py-4 rounded-xl border border-gray-300 text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-400/40 transition-all duration-200"
+                  />
+
+                  <button
+                    onClick={handleCount}
+                    disabled={loading}
+                    className="px-6 py-4 rounded-xl text-white font-semibold cursor-pointer bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 shadow-lg hover:shadow-purple-400/40 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
+                  >
+                    Count Now
+                  </button>
+                </div>
+              )}
+
+              {On && (
+                <div className="mt-6 bg-gray-100 rounded-2xl p-5 animate-slideDown shadow-md md:flex justify-around">
+                  <div>
+                    <h2 className="font-semibold text-lg mb-3 text-gray-800">
+                      {toggler ? "Total Clicks" : "Your Short Link"}
+                    </h2>
+
+                    <div className="flex items-center gap-2 mb-4">
+                      <Image
+                        src="/link.png"
+                        width={32}
+                        height={32}
+                        alt="link"
+                      />
+                      {toggler ? (
+                        <span className="text-xl font-bold text-gray-900">
+                          {Msg}
+                        </span>
+                      ) : (
+                        <a
+                          href={Msg}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-blue-600 underline break-all font-medium"
+                        >
+                          {Msg}
+                        </a>
+                      )}
+                    </div>
+
+                    {!toggler && (
+                      <button
+                        onClick={() => {
+                          navigator.clipboard.writeText(Msg);
+                          toast.success("Copied to clipboard");
+                        }}
+                        className="mb-5 text-sm bg-gray-800 text-white px-4 py-2 rounded-md hover:bg-gray-700 transition cursor-pointer"
+                      >
+                        Copy Link
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="rounded-2xl p-5 bg-gradient-to-br from-purple-600 to-indigo-600 text-white shadow-xl">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="font-semibold text-base md:text-lg">
+                        🚀 Trimify Premium
+                      </h3>
+                      <span className="text-xs bg-white/20 px-3 py-1 rounded-full">
+                        PRO
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col md:flex-row gap-4 md:gap-6">
+                      <div className="flex-1 space-y-3">
+                        <ClassicFeatureItem
+                          icon="🔒"
+                          text="Password-protected links"
+                        />
+                        <ClassicFeatureItem
+                          icon="⏱️"
+                          text="Link expiry & click limits"
+                        />
+                        <ClassicFeatureItem
+                          icon="🎯"
+                          text="UTM & campaign tracking"
+                        />
+                      </div>
+
+                      <div className="flex-1 space-y-3">
+                        <ClassicFeatureItem
+                          icon="✏️"
+                          text="Custom branded short URLs"
+                        />
+                        <ClassicFeatureItem
+                          icon="📊"
+                          text="Real-time analytics dashboard"
+                        />
+                        <ClassicFeatureItem
+                          icon="📱"
+                          text="Custom QR code styling"
+                        />
+                      </div>
+                    </div>
+
+                    <button className="mt-5 w-full md:w-auto bg-white text-purple-700 px-6 py-2 rounded-lg font-semibold text-sm hover:bg-purple-100 transition cursor-pointer">
+                      <Link href="/sign-up-to-trimify">
+                        Sign Up and Get Premium for $0
+                      </Link>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
+
+          <FeatureCards />
+          <PricingSection />
+          <FAQSection />
+        </div>
+      </>
+    );
+  }
+
   return (
     <div className="App min-h-screen bg-[#FFFDF0] text-black select-none overflow-x-hidden">
       <ToastContainer className="pt-16" />
@@ -224,7 +426,8 @@ export default function HeroSection() {
 
           {/* Subheading */}
           <p className="font-space text-base sm:text-xl font-bold text-black/80 text-center max-w-2xl mt-4 leading-snug">
-            Tired of boring, cluttered links? Generate clean, lightning-fast short URLs with real-time analytics and zero hidden charges.
+            Tired of boring, cluttered links? Generate clean, lightning-fast
+            short URLs with real-time analytics and zero hidden charges.
           </p>
 
           {/* ================= INPUT CONTAINER ================= */}
@@ -343,10 +546,19 @@ export default function HeroSection() {
 
                 {/* Display Value */}
                 <div className="p-3.5 bg-white border-2 border-black flex items-center gap-3 shadow-[2px_2px_0px_#000]">
-                  <Image src="/link.png" width={28} height={28} loading="lazy" alt="Generated short URL link icon" className="shrink-0" />
+                  <Image
+                    src="/link.png"
+                    width={28}
+                    height={28}
+                    alt="link icon"
+                    className="shrink-0"
+                  />
                   {toggler ? (
                     <span className="font-bungee text-2xl sm:text-3xl text-[#EF4444]">
-                      {Msg} <span className="text-xs text-black font-space">CLICKS</span>
+                      {Msg}{" "}
+                      <span className="text-xs text-black font-space">
+                        CLICKS
+                      </span>
                     </span>
                   ) : (
                     <a

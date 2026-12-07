@@ -9,7 +9,7 @@ export async function POST(request) {
   let feedback = data.Feedback;
   let username = data.Username;
   let pageNo = data.blogPageNo;
-  console.log(data);
+
   await connectDB();
   let newFeedback = await Feedbacks.create({
     Email: email,
@@ -17,7 +17,7 @@ export async function POST(request) {
     Feedback: feedback,
     blogPageNo: pageNo,
   });
-  console.log("Data inserted");
+
   return NextResponse.json({
     data: newFeedback,
     status: 200,

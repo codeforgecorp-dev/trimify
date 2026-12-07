@@ -3,8 +3,10 @@ import React from "react";
 import { QRCodeCanvas } from "qrcode.react";
 import { ToastContainer, toast } from "react-toastify";
 import { Download, QrCode } from "lucide-react";
+import { useTheme } from "./ThemeContext";
 
 const QRCodeGenerator = ({ ShortName }) => {
+  const { isClassic } = useTheme();
   let value = ShortName;
 
   const handleDownload = () => {
@@ -31,6 +33,21 @@ const QRCodeGenerator = ({ ShortName }) => {
       });
     }
   };
+
+  if (isClassic) {
+    return (
+      <div className="flex flex-col items-center gap-2">
+        <ToastContainer className={"mt-12"} />
+        <QRCodeCanvas value={value} size={128} />
+        <button
+          className="bg-blue-400 w-full p-4 rounded-xl mt-8 hover:bg-blue-300 transition-all duration-300 ease-in-out poppins-semi cursor-pointer"
+          onClick={handleDownload}
+        >
+          Download QR Code
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col items-center gap-3 w-full select-none">

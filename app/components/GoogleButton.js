@@ -2,8 +2,38 @@
 import React from "react";
 import { signIn } from "next-auth/react";
 import Image from "next/image";
+import { useTheme } from "./ThemeContext";
 
 export default function GoogleLoginButton({ width = 300 }) {
+  const { isClassic } = useTheme();
+  if (isClassic) {
+    return (
+      <button
+        id="google-signin-button"
+        type="button"
+        onClick={() => signIn("google")}
+        style={{
+          width: width,
+          padding: "10px",
+          backgroundColor: "#ffffff",
+          color: "black",
+          borderRadius: "5px",
+          fontWeight: "bold",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: "10px",
+          cursor: "pointer",
+          border: "1px solid #ccc",
+          marginLeft: "auto",
+          marginRight: "auto",
+        }}
+      >
+        <Image src="/google.svg" alt="Google" width={20} height={20} />
+        Continue with Google
+      </button>
+    );
+  }
   return (
     <button
       id="google-signin-button"

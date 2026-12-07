@@ -1,8 +1,50 @@
+"use client";
 import React from "react";
 import Link from "next/link";
 import { Zap, Check, X, Flame, Sparkles } from "lucide-react";
+import { useTheme } from "./ThemeContext";
 
 const Upgrade2premium = ({ setshowUpgradeBox }) => {
+  const { isClassic } = useTheme();
+  if (isClassic) {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-md bg-black/40 p-6 md:p-0">
+        <div className="relative w-full max-w-md rounded-2xl bg-zinc-900 text-white shadow-2xl p-6 border border-zinc-800 animate-fadeIn">
+          <button
+            onClick={() => setshowUpgradeBox(false)}
+            className="absolute top-3 right-3 text-zinc-400 hover:text-white transition"
+          >
+            ✕
+          </button>
+          <h2 className="text-2xl font-semibold text-center poppins-semi">
+            Upgrade to <span className="text-yellow-400">Premium</span>
+          </h2>
+          <p className="text-sm text-zinc-400 text-center mt-2">
+            Unlock powerful features and take your links to the next level 🚀
+          </p>
+          <ul className="mt-5 space-y-3 text-sm">
+            <li className="flex items-center gap-2"><span className="text-yellow-400">✔</span> Advanced analytics</li>
+            <li className="flex items-center gap-2"><span className="text-yellow-400">✔</span> Password Protected Links</li>
+            <li className="flex items-center gap-2"><span className="text-yellow-400">✔</span> Custom Link Expiry According to Date/Clicks</li>
+            <li className="flex items-center gap-2"><span className="text-yellow-400">✔</span> Custom aliases &amp; branded links</li>
+            <li className="flex items-center gap-2"><span className="text-yellow-400">✔</span> QR code generation</li>
+            <li className="flex items-center gap-2"><span className="text-yellow-400">✔</span> UTM tracking &amp; insights</li>
+          </ul>
+          <div className="mt-5 text-center">
+            <p className="text-zinc-400 text-sm">Lifetime access</p>
+            <p className="text-3xl font-bold text-yellow-400">$15</p>
+            <p className="text-xs text-zinc-500 mt-1">Limited time offer · Ends in 3 months</p>
+          </div>
+          <button className="mt-6 w-full rounded-xl bg-yellow-400 cursor-pointer text-black py-3 font-semibold transition-all hover:bg-yellow-300 hover:scale-[1.02] active:scale-95">
+            <Link href="/pricing">Upgrade to Premium ⚡</Link>
+          </button>
+          <p className="text-xs text-zinc-500 text-center mt-4">
+            No subscription · One-time payment
+          </p>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 select-none">
       <div className="relative w-full max-w-md bg-[#FFFBEB] border-4 border-black shadow-[8px_8px_0px_#000] p-6 sm:p-8 text-black animate-slideDown">

@@ -25,8 +25,10 @@ import {
   Flame,
   Sparkles,
 } from "lucide-react";
+import { useTheme } from "@/app/components/ThemeContext";
 
 export default function UserUrl() {
+  const { isClassic } = useTheme();
   const params = useParams();
   const shortName = params.analytics;
   const [analytics, setanalytics] = useState();
@@ -34,8 +36,123 @@ export default function UserUrl() {
   const [clicksPerDay, setclicksPerDay] = useState([]);
   const [showChart, setshowChart] = useState(true);
   const [analyticsPage] = useState(true);
+  const [width, setWidth] = useState(1024);
   const searchParams = useSearchParams();
   const username = searchParams.get("username") || "user";
+
+  useEffect(() => {
+    const handleResize = () => setWidth(window.innerWidth);
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    if (isClassic) {
+    return (
+      <>
+        <Logout shortName={shortName} analyticsPage={analyticsPage} />
+        <div
+          className="hero relative w-full z-10 md:p-4"
+          style={{ minHeight: "calc(100vh - 63px)", height: "full" }}
+        >
+          <div className="p-4 relative w-full bg-white z-10 mx-auto min-h-full md:rounded-lg shadow-lg py-6">
+            <div className="md:absolute md:top-8 md:bottom-0 w-[250px] cursor-pointer gap-2 h-[45px] flex items-center justify-center p-2">
+              <div className="w-[40px] h-[40px] rounded-full flex items-center justify-center p-1 hover:bg-gray-400 transition-all ease-in-out duration-300">
+                <Link href={`/user/${username}/dashboard`}>
+                  <Image src="/left-arrow.png" className="md:w-[28px] md:h-[28px]" width={20} height={20} alt="back" />
+                </Link>
+              </div>
+              <p className="md:font-bold">Go Back to Dashboard</p>
+            </div>
+
+            <h2 className="bree-bold font-bold text-3xl md:text-5xl text-center">
+              Performance Summary
+            </h2>
+            <div className="md:mt-2 mt-6 md:my-13">
+              <div className="gap-2 flex flex-col justify-center">
+                <div className="bg-blue-100 text-blue-900 mt-4 font-semibold p-3 rounded-lg md:rounded-xl md:p-6 shadow-md text-center w-40 mx-auto">
+                  <p className="text-sm">Total Clicks</p>
+                  <p className="text-2xl font-bold">{clicks}</p>
+                </div>
+                <button
+                  style={{ cursor: "pointer" }}
+                  onClick={handleShowChart}
+                  className="cursor-pointer z-10 roboto-bold mt-4 text-blue-600 underline"
+                >
+                  {showChart ? "Hide Chart" : "Show Chart of Last 7 days"}
+                </button>
+                {showChart && (
+                  <>
+                    <div className="w-full min-w-[400px] md:max-w-[700px] mx-auto md:pr-0 pr-20">
+                      <ResponsiveContainer width="100%" height={350}>
+                        <BarChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+                          <CartesianGrid strokeDasharray="2 2" />
+                          <XAxis dataKey="date" interval={0} angle={width < 600 ? -60 : 0} />
+                          <YAxis />
+                          <Tooltip />
+                          <Bar dataKey="clicks" fill="#8884d8" />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                    <h2 className="text-center bree-bold mb-2 md:mb-0">Click Counts on Last 7 days</h2>
+                  </>
+                )}
+              </div>
+            </div>
+            <div className="w-full overflow-x-auto min-h-full">
+              <h2 className="md:bree-bold mt-6 md:mt-2 text-2xl mb-2">Recent 30 Clicks</h2>
+              <table className="table-auto w-full min-h-full text-center border-collapse border border-slate-400 overflow-x-scroll">
+                <thead className="bg-gray-200">
+                  <tr>
+                    <th className="roboto-bold text-xl w-[16.6%] px-4 py-2 font-semibold">
+                      <div className="flex items-center justify-center gap-2">Date <Image src="/date.png" width={28} height={28} alt="date" /></div>
+                    </th>
+                    <th className="roboto-bold text-xl w-[16.6%] px-4 py-2 font-semibold">
+                      <div className="flex items-center justify-center gap-2">Time <Image src="/time.png" width={32} height={32} alt="time" /></div>
+                    </th>
+                    <th className="roboto-bold text-xl w-[16.6%] px-4 py-2 font-semibold">
+                      <div className="flex items-center justify-center gap-2">Device <Image src="/device.png" width={28} height={28} alt="device" /></div>
+                    </th>
+                    <th className="roboto-bold w-[16.6%] text-xl px-4 py-2 font-semibold">
+                      <div className="flex items-center justify-center gap-2">Browser <Image src="/browser.png" width={28} height={28} alt="browser" /></div>
+                    </th>
+                    <th className="roboto-bold w-[16.6%] text-xl px-4 py-2 font-semibold">
+                      <div className="flex items-center justify-center gap-2">City <Image src="/city.png" width={28} height={28} alt="city" /></div>
+                    </th>
+                    <th className="roboto-bold w-[16.6%] text-xl px-4 py-2 font-semibold">
+                      <div className="flex items-center justify-center gap-2">Country <Image src="/country.png" width={28} height={28} alt="country" /></div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {analytics?.slice(-30).reverse().map((item, index) => (
+                    <tr key={index} className="border-t border-slate-300">
+                      <td className="px-4 py-2"><div className="flex justify-center">{new Date(item.timestamp).toLocaleDateString()}</div></td>
+                      <td className="px-4 py-2"><div className="flex justify-center">{new Date(item.timestamp).toLocaleTimeString()}</div></td>
+                      <td className="py-2 pr-8"><div className="flex justify-center">{item.Device}</div></td>
+                      <td className="py-2 pr-13"><div className="flex justify-center">{item.Browser}</div></td>
+                      <td className="py-2 pr-4"><div className="flex justify-center">{item.City} (approx)</div></td>
+                      <td className="px-8 py-4">
+                        <div className="flex items-center justify-center gap-2">
+                          {item.countryName}
+                          {item.countryFlag && <Image src={item.countryFlag} width={32} height={32} alt="Country Flag" />}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {analytics?.length === 0 && (
+                <div className="w-full min-h-[30vh] text-black flex items-center justify-center">
+                  <h2 className="text-center text-4xl inter-semi">Nothing Found</h2>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   useEffect(() => {
     async function fetchData() {
@@ -88,6 +205,113 @@ export default function UserUrl() {
   const handleShowChart = () => {
     setshowChart(!showChart);
   };
+
+  if (isClassic) {
+    return (
+      <>
+        <Logout shortName={shortName} analyticsPage={analyticsPage} />
+        <div
+          className="hero relative w-full z-10 md:p-4"
+          style={{ minHeight: "calc(100vh - 63px)", height: "full" }}
+        >
+          <div className="p-4 relative w-full bg-white z-10 mx-auto min-h-full md:rounded-lg shadow-lg py-6">
+            <div className="md:absolute md:top-8 md:bottom-0 w-[250px] cursor-pointer gap-2 h-[45px] flex items-center justify-center p-2">
+              <div className="w-[40px] h-[40px] rounded-full flex items-center justify-center p-1 hover:bg-gray-400 transition-all ease-in-out duration-300">
+                <Link href={`/user/${username}/dashboard`}>
+                  <Image src="/left-arrow.png" className="md:w-[28px] md:h-[28px]" width={20} height={20} alt="back" />
+                </Link>
+              </div>
+              <p className="md:font-bold">Go Back to Dashboard</p>
+            </div>
+
+            <h2 className="bree-bold font-bold text-3xl md:text-5xl text-center">
+              Performance Summary
+            </h2>
+            <div className="md:mt-2 mt-6 md:my-13">
+              <div className="gap-2 flex flex-col justify-center">
+                <div className="bg-blue-100 text-blue-900 mt-4 font-semibold p-3 rounded-lg md:rounded-xl md:p-6 shadow-md text-center w-40 mx-auto">
+                  <p className="text-sm">Total Clicks</p>
+                  <p className="text-2xl font-bold">{clicks}</p>
+                </div>
+                <button
+                  style={{ cursor: "pointer" }}
+                  onClick={handleShowChart}
+                  className="cursor-pointer z-10 roboto-bold mt-4 text-blue-600 underline"
+                >
+                  {showChart ? "Hide Chart" : "Show Chart of Last 7 days"}
+                </button>
+                {showChart && (
+                  <>
+                    <div className="w-full min-w-[400px] md:max-w-[700px] mx-auto md:pr-0 pr-20">
+                      <ResponsiveContainer width="100%" height={350}>
+                        <BarChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+                          <CartesianGrid strokeDasharray="2 2" />
+                          <XAxis dataKey="date" interval={0} angle={width < 600 ? -60 : 0} />
+                          <YAxis />
+                          <Tooltip />
+                          <Bar dataKey="clicks" fill="#8884d8" />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                    <h2 className="text-center bree-bold mb-2 md:mb-0">Click Counts on Last 7 days</h2>
+                  </>
+                )}
+              </div>
+            </div>
+            <div className="w-full overflow-x-auto min-h-full">
+              <h2 className="md:bree-bold mt-6 md:mt-2 text-2xl mb-2">Recent 30 Clicks</h2>
+              <table className="table-auto w-full min-h-full text-center border-collapse border border-slate-400 overflow-x-scroll">
+                <thead className="bg-gray-200">
+                  <tr>
+                    <th className="roboto-bold text-xl w-[16.6%] px-4 py-2 font-semibold">
+                      <div className="flex items-center justify-center gap-2">Date <Image src="/date.png" width={28} height={28} alt="date" /></div>
+                    </th>
+                    <th className="roboto-bold text-xl w-[16.6%] px-4 py-2 font-semibold">
+                      <div className="flex items-center justify-center gap-2">Time <Image src="/time.png" width={32} height={32} alt="time" /></div>
+                    </th>
+                    <th className="roboto-bold text-xl w-[16.6%] px-4 py-2 font-semibold">
+                      <div className="flex items-center justify-center gap-2">Device <Image src="/device.png" width={28} height={28} alt="device" /></div>
+                    </th>
+                    <th className="roboto-bold w-[16.6%] text-xl px-4 py-2 font-semibold">
+                      <div className="flex items-center justify-center gap-2">Browser <Image src="/browser.png" width={28} height={28} alt="browser" /></div>
+                    </th>
+                    <th className="roboto-bold w-[16.6%] text-xl px-4 py-2 font-semibold">
+                      <div className="flex items-center justify-center gap-2">City <Image src="/city.png" width={28} height={28} alt="city" /></div>
+                    </th>
+                    <th className="roboto-bold w-[16.6%] text-xl px-4 py-2 font-semibold">
+                      <div className="flex items-center justify-center gap-2">Country <Image src="/country.png" width={28} height={28} alt="country" /></div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {analytics?.slice(-30).reverse().map((item, index) => (
+                    <tr key={index} className="border-t border-slate-300">
+                      <td className="px-4 py-2"><div className="flex justify-center">{new Date(item.timestamp).toLocaleDateString()}</div></td>
+                      <td className="px-4 py-2"><div className="flex justify-center">{new Date(item.timestamp).toLocaleTimeString()}</div></td>
+                      <td className="py-2 pr-8"><div className="flex justify-center">{item.Device}</div></td>
+                      <td className="py-2 pr-13"><div className="flex justify-center">{item.Browser}</div></td>
+                      <td className="py-2 pr-4"><div className="flex justify-center">{item.City} (approx)</div></td>
+                      <td className="px-8 py-4">
+                        <div className="flex items-center justify-center gap-2">
+                          {item.countryName}
+                          {item.countryFlag && <Image src={item.countryFlag} width={32} height={32} alt="Country Flag" />}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {analytics?.length === 0 && (
+                <div className="w-full min-h-[30vh] text-black flex items-center justify-center">
+                  <h2 className="text-center text-4xl inter-semi">Nothing Found</h2>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </>
+    );
+  }
 
   return (
     <>
@@ -267,8 +491,7 @@ export default function UserUrl() {
                                 src={item.countryFlag}
                                 width={24}
                                 height={24}
-                                loading="lazy"
-                                alt={`${item.countryName || "Visitor country"} flag`}
+                                alt="flag"
                                 className="border border-black"
                               />
                             )}

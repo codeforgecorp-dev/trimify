@@ -39,7 +39,7 @@ export const authOptions = {
           let Country = "";
 
           try {
-            const host = process.env.HOST_URL;
+            const host = process.env.NEXT_PUBLIC_HOST_URL || process.env.HOST_URL;
 
             if (!host) {
               throw new Error("HOST_URL is missing");
@@ -79,7 +79,7 @@ export const authOptions = {
             Country: Country,
             City: City,
             Role: "user",
-            isPremium: true,
+            isPremium: "true",
           });
         }
 

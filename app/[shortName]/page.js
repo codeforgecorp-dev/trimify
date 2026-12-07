@@ -53,7 +53,7 @@ if (ip) {
      `https://api.ipgeolocation.io/ipgeo?apiKey=${apiKey}&ip=${ip}`,
       { cache: "no-store" }
     );
-    console.log(locationRes)
+    
     const locationData = await locationRes.json();
     city = locationData.city || city;
     flag = locationData.country_flag || flag;

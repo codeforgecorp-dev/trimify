@@ -8,8 +8,10 @@ import { toast, ToastContainer } from "react-toastify";
 import Loader from "../components/Loader";
 import { useSession } from "next-auth/react";
 import { Lock, User, ArrowRight, Eye, EyeOff, Sparkles } from "lucide-react";
+import { useTheme } from "./ThemeContext";
 
 const Login = () => {
+  const { isClassic } = useTheme();
   const [showPassword, setshowPassword] = useState(false);
   const [username, setusername] = useState("");
   const [password, setpassword] = useState("");
@@ -105,6 +107,87 @@ const Login = () => {
     } finally {
       setLoading(false);
     }
+  }
+
+  if (isClassic) {
+    return (
+      <>
+        <ToastContainer className={"mt-12"} />
+        <div className="hero relative min-h-[80.8vh] w-full flex flex-col justify-center items-center px-4 h-full">
+          <div className="bg-white rounded-2xl p-4 max-w-[70vh] w-full h-auto flex flex-col gap-3 items-center justify-center">
+            <h1 className="text-3xl bree-bold text-gray-800 font-bold mb-3 mt-3">
+              Login to TRIMIFY now
+            </h1>
+            <form onSubmit={handleSubmit} className="flex flex-col items-center gap-4 w-full max-w-[70vh]">
+              <label htmlFor="username" className="sr-only">Username</label>
+              <input
+                title="Enter your username"
+                required
+                onChange={(e) => setusername(e.target.value)}
+                value={username}
+                autoComplete="username"
+                id="username"
+                type="text"
+                placeholder="Enter your username"
+                data-testid="login-email"
+                className="text-gray-800 bg-white border border-gray-300 rounded-md py-3 p-2 focus:scale-101 focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all duration-300 ease-in-out w-full"
+              />
+              <div className="relative w-full">
+                <input
+                  required
+                  title="Enter your password"
+                  onChange={(e) => setpassword(e.target.value)}
+                  value={password}
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete="current-password"
+                  placeholder="Enter your password"
+                  data-testid="login-password"
+                  className="text-gray-800 bg-white border border-gray-300 rounded-md py-3 p-2 focus:scale-101 focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all duration-300 ease-in-out w-full"
+                />
+                <Image
+                  priority={false}
+                  title={showPassword ? "Hide password" : "Show password"}
+                  onClick={() => setshowPassword(!showPassword)}
+                  alt="toggle visibility"
+                  className="absolute right-5 top-1/2 -translate-y-1/2 cursor-pointer"
+                  width={28}
+                  height={28}
+                  src={showPassword ? "/hide.png" : "/show.png"}
+                />
+              </div>
+              <p title="Recover your account" className="underline text-red-800 mt-[-10px] mb-2 w-full cursor-pointer text-end">
+                <Link href="/reset_password">Forgot password ?</Link>
+              </p>
+              <button
+                data-testid="login-submit-btn"
+                title="Login to your account"
+                type="submit"
+                className={
+                  loading
+                    ? "transition-all ease-in-out duration-300 font-bold bg-green-400 text-black w-full p-4 hover:scale-100 rounded-[3px] cursor-not-allowed roboto-bold"
+                    : "cursor-pointer transition-all ease-in-out duration-300 font-bold hover:bg-green-400 hover:text-black w-full p-4 bg-green-500 text-white rounded-[3px] hover:scale-101 inter-bold"
+                }
+                disabled={loading}
+              >
+                {loading ? "Logging in..." : "Login now"}
+              </button>
+            </form>
+            {loading && <Loader />}
+            <div className="flex gap-[3px] items-center justify-center w-full">
+              <p className="text-gray-800 mt-4 md:ml-[25.5vh]">Don't have an account?</p>
+              <span title="Sign up if you don't have account" className="underline mt-3 text-green-500">
+                <Link href="/sign-up-to-trimify">Sign Up</Link>
+              </span>
+            </div>
+            <p className="text-xl font-bold text-white">or</p>
+            <div title="Login using your google account" className="max-w-[75vh] w-full flex items-center justify-center gap-2 bg-gray-100 rounded-lg">
+              <GoogleLoginButton width={300} />
+            </div>
+          </div>
+        </div>
+      </>
+    );
   }
 
   return (

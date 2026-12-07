@@ -41,7 +41,7 @@ export async function POST(request) {
     ,JWT_SECRET,
     {expiresIn:"24h"}
     )
-      console.log("Token Created")
+    
       ;(await cookies()).set("admin_token",admin_token,{
         httpOnly: true,
         secure: true,
@@ -62,7 +62,7 @@ export async function POST(request) {
 
     return NextResponse.json({ success: true, token: token });
   } catch (error) {
-    console.log(error)
+    
     return NextResponse.json({
       success: false,
       error: "Error occurred during login",

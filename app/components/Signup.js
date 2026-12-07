@@ -2,14 +2,17 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import GoogleLoginButton from "../components/GoogleButton";
+import Image from "next/image";
 import { useForm } from "react-hook-form";
 import Loader from "../components/Loader";
 import { useRouter } from "next/navigation";
 import { toast, ToastContainer } from "react-toastify";
 import { useSession } from "next-auth/react";
 import { Sparkles, Eye, EyeOff, UserPlus, CheckCircle2 } from "lucide-react";
+import { useTheme } from "./ThemeContext";
 
 const Signup = () => {
+  const { isClassic } = useTheme();
   const [show1stPassword, setshow1stPassword] = useState(false);
   const [loading, setloading] = useState(false);
   const router = useRouter();
@@ -51,7 +54,7 @@ const Signup = () => {
           autoClose: 2000,
         });
       } else {
-        toast.success("Account created! Redirecting to login...", {
+        toast.success("Account created ! ", {
           position: "top-right",
           autoClose: 1500,
         });
@@ -60,7 +63,7 @@ const Signup = () => {
         }, 1500);
       }
     } catch {
-      toast.error("An error occurred. Please try again later.", {
+      toast.error("Error occurred try again later.", {
         position: "top-right",
         autoClose: 2000,
       });
@@ -68,6 +71,143 @@ const Signup = () => {
       setloading(false);
     }
   };
+
+  if (isClassic) {
+    return (
+      <>
+        <ToastContainer className={"mt-12"} />
+        <div
+          className="hero roboto-semi w-full p-2 md:p-4 flex justify-center items-center"
+          style={{ minHeight: "calc(100vh - 142px)", height: "full" }}
+        >
+          <div className="border-2 border-gray-800 bg-white p-6 rounded-2xl shadow-2xl w-full max-w-[65vh] h-auto">
+            <h1 className="text-gray-800 bree-bold font-bold text-3xl text-center mt-5">
+              Sign up to Trimify
+            </h1>
+            <form id="submitForm" onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4 mt-10">
+              <div className="flex gap-2 w-full">
+                <input
+                  title="Enter your first name"
+                  autoComplete="given-name"
+                  className="text-gray-800 bg-white border border-gray-300 rounded-md py-3 p-2 focus:scale-102 focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all duration-300 ease-in-out w-[160%]"
+                  type="text"
+                  {...register("FirstName", { required: true })}
+                  id="FirstName"
+                  placeholder="Enter First Name"
+                />
+                <input
+                  title="Enter your last name"
+                  className="text-gray-800 bg-white border border-gray-300 rounded-md py-3 p-2 focus:scale-102 focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all duration-300 ease-in-out w-full sm:w-[130%]"
+                  autoComplete="family-name"
+                  type="text"
+                  {...register("LastName", { required: true })}
+                  placeholder="Enter Last Name"
+                />
+              </div>
+
+              <input
+                title="Enter email or mobile number"
+                value={watch("Email") || ""}
+                autoComplete="email"
+                className="text-gray-800 bg-white border border-gray-300 rounded-md py-3 p-2 focus:scale-102 focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all duration-300 ease-in-out"
+                id="Email/Mobile Number"
+                type="email"
+                {...register("Email", { required: true })}
+                placeholder="Enter Email or Mobile Number"
+              />
+
+              <input
+                title="Enter your new username"
+                className="text-gray-800 bg-white border border-gray-300 rounded-md py-3 p-2 focus:scale-102 focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all duration-300 ease-in-out"
+                autoComplete="additional-name webauthn"
+                type="text"
+                placeholder="Enter your new username"
+                {...register("Username", {
+                  required: true,
+                  validate: (value) => !/\s/.test(value) || "Username cannot contain spaces",
+                })}
+              />
+              {errors.Username && (
+                <div className="mt-[-10px] font-bold text-red-600">{errors.Username.message}</div>
+              )}
+
+              <div className="relative w-full">
+                <input
+                  title="Enter your new password"
+                  {...register("password", {
+                    required: "Password is required and it should be 8+ characters",
+                    pattern: {
+                      value: /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&^_-])[A-Za-z\d@$!%*#?&^_-]{8,}$/,
+                      message: "Password must be 8+ characters and include letters, numbers, and special characters",
+                    },
+                  })}
+                  id="Password"
+                  type={show1stPassword ? "text" : "password"}
+                  autoComplete="new-password"
+                  placeholder="Enter your password"
+                  className="text-gray-800 bg-white border border-gray-300 rounded-md py-3 p-2 focus:scale-102 focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all duration-300 ease-in-out w-full"
+                />
+                <Image
+                  priority={true}
+                  title={show1stPassword ? "Hide password" : "Show password"}
+                  onClick={() => setshow1stPassword(!show1stPassword)}
+                  alt="toggle visibility"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer"
+                  width={28}
+                  height={28}
+                  src={show1stPassword ? "/hide.png" : "/show.png"}
+                />
+              </div>
+              {errors.password && (
+                <div className="mt-[-10px] font-bold text-red-600">{errors.password.message}</div>
+              )}
+
+              <label htmlFor="form" className="text-gray-800 text-xs md:text-sm flex items-center gap-1">
+                <input type="checkbox" className="cursor-pointer" required aria-label="Agree to terms and policies" />
+                <span>
+                  By checking it you agree to our{" "}
+                  <Link href="/terms-and-services" className="underline text-green-500">
+                    Terms and Policies
+                  </Link>
+                </span>
+              </label>
+
+              <button
+                title="Create your account"
+                aria-label="Create your account"
+                type="submit"
+                className={
+                  loading
+                    ? "transition-all ease-in-out duration-300 font-bold bg-green-400 text-black w-full p-4 hover:scale-100 rounded-[3px] cursor-not-allowed roboto-bold"
+                    : "cursor-pointer transition-all ease-in-out duration-300 font-bold hover:bg-green-400 hover:text-black w-full p-4 bg-green-500 text-white rounded-[3px] hover:scale-101 inter-bold"
+                }
+                disabled={loading}
+              >
+                {loading ? "Creating Account..." : "Create Account"}
+              </button>
+            </form>
+
+            {loading && <Loader style={{ marginTop: "10px" }} />}
+
+            <div className="flex gap-[2px] items-center justify-end">
+              <p className="text-gray-800 mt-3">Already have an account?</p>
+              <span title="If you already have trimify account then login" className="underline mt-3 text-green-500">
+                <Link href="/login">Login</Link>
+              </span>
+            </div>
+
+            <p className="font-extrabold text-xl text-gray-800 text-center">or</p>
+
+            <div className="flex justify-center mt-2 cursor-pointer">
+              <div title="Sign up using your google account" className="w-full bg-gray-50 rounded-lg border-1 border-black">
+                <GoogleLoginButton width={300} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </>
+    );
+  }
 
   return (
     <>

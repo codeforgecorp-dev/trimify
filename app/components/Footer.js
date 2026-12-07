@@ -1,9 +1,91 @@
+"use client";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Zap, Flame, Sparkles, ArrowUpRight } from "lucide-react";
+import { useTheme } from "./ThemeContext";
 
 const Footer = () => {
+  const { isClassic } = useTheme();
+
+  if (isClassic) {
+    return (
+      <footer className="w-full bg-gray-50 text-gray-700 border-t border-gray-200">
+        <div className="max-w-6xl mx-auto py-3 px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="flex flex-col items-center md:items-start">
+            <Link href="/" className="inline-flex items-center gap-2">
+              <Image
+                src="/logo.svg"
+                alt="Trimify retro T badge logo"
+                width={36}
+                height={36}
+                loading="lazy"
+                className="w-9 h-9 shrink-0"
+              />
+              <span className="text-2xl font-bree font-bold text-gray-900">Trimify</span>
+            </Link>
+            <p className="text-sm text-gray-600 mt-1">
+              &copy; {new Date().getFullYear()} Trimify. All Rights Reserved.
+            </p>
+          </div>
+
+          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-gray-700 text-sm font-medium">
+            <li>
+              <Link href="/about" className="hover:text-blue-500 transition-colors duration-300">
+                About Us
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact" className="hover:text-blue-500 transition-colors duration-300">
+                Contact
+              </Link>
+            </li>
+            <li>
+              <Link href="/pricing" className="hover:text-blue-500 transition-colors duration-300">
+                Pricing
+              </Link>
+            </li>
+            <li>
+              <Link href="/qr-code-generator" className="hover:text-blue-500 transition-colors duration-300">
+                QR Code Generator
+              </Link>
+            </li>
+            <li>
+              <Link href="/utm-builder" className="hover:text-blue-500 transition-colors duration-300">
+                UTM Builder
+              </Link>
+            </li>
+            <li>
+              <Link href="/password-protected-links" className="hover:text-blue-500 transition-colors duration-300">
+                Password Links
+              </Link>
+            </li>
+            <li>
+              <Link href="/bitly-alternative" className="hover:text-blue-500 transition-colors duration-300">
+                Bitly Alternative
+              </Link>
+            </li>
+            <li>
+              <Link href="/privacy-policy" className="hover:text-blue-500 transition-colors duration-300">
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms-and-services" className="hover:text-blue-500 transition-colors duration-300">
+                Terms &amp; Services
+              </Link>
+            </li>
+            <li>
+              <Link href="/refund-policy" className="hover:text-blue-500 transition-colors duration-300">
+                Refund Policy
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </footer>
+    );
+  }
+
   return (
     <footer className="w-full bg-[#0A0A0A] text-white border-t-4 border-black relative overflow-hidden select-none">
       <div className="bg-[#FACC15] text-black border-b-3 border-black py-1.5 overflow-hidden font-black text-xs md:text-sm uppercase tracking-wider">

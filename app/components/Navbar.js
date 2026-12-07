@@ -2,10 +2,117 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X, Zap, Sparkles, Flame, ArrowRight } from "lucide-react";
+import { Menu, X, Zap, Sparkles, Flame, ArrowRight, Palette } from "lucide-react";
+import { useTheme } from "./ThemeContext";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { isClassic, toggleTheme } = useTheme();
+
+  if (isClassic) {
+    return (
+      <header className="nav bg-neutral-950 border-b border-neutral-800 text-gray-100 w-full z-50 shadow-md sticky top-0">
+        <div className="flex justify-between items-center p-2 md:px-4 md:py-3 h-[62px]">
+          <div className="flex flex-col sm:flex-row sm:items-center">
+            <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Trimify Home">
+              <Image
+                src="/logo.svg"
+                alt="Trimify retro T badge logo"
+                width={36}
+                height={36}
+                priority
+                className="w-9 h-9 shrink-0"
+              />
+              <span className="text-2xl md:text-4xl bree text-white">TRIMIFY</span>
+            </Link>
+            <p className="ml-0 sm:ml-2 mt-[-4px] sm:mt-[14px] text-sm font-medium text-gray-400">
+              Shorten smart · Share fast
+            </p>
+          </div>
+
+          <ul className="hidden md:flex justify-center items-center gap-4 text-lg font-medium">
+            <li>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label="Switch to Retro Theme"
+                title="Switch to Retro Theme"
+                className="flex items-center gap-1.5 px-3 py-1 text-sm rounded-md border border-neutral-700 bg-neutral-900 text-yellow-300 hover:bg-neutral-800 transition cursor-pointer"
+              >
+                <Palette className="w-4 h-4" aria-hidden="true" />
+                <span>Retro UI</span>
+              </button>
+            </li>
+            {["Home", "Blog", "Contact"].map((item, index) => (
+              <li key={index}>
+                <Link
+                  href={item === "Home" ? "/" : `/${item.toLowerCase()}`}
+                  className="px-3 py-1 rounded-md hover:bg-neutral-800 transition-all duration-200"
+                >
+                  {item}
+                </Link>
+              </li>
+            ))}
+
+            <li>
+              <Link
+                href="/sign-up-to-trimify"
+                className="px-4 py-1 rounded-md bg-white text-black font-bold hover:bg-gray-200 transition"
+              >
+                Dashboard
+              </Link>
+            </li>
+          </ul>
+
+          <div className="flex md:hidden items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Switch to Retro Theme"
+              className="flex items-center gap-1 px-2 py-1 text-xs rounded-md border border-neutral-700 bg-neutral-900 text-yellow-300 cursor-pointer"
+            >
+              <Palette className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Retro</span>
+            </button>
+            <button
+              title="Toggle mobile menu"
+              aria-label="Toggle mobile menu"
+              name="mobile-menu-toggle"
+              className="text-gray-200"
+              onClick={() => setIsOpen(!isOpen)}
+            >
+              {isOpen ? <X size={26} /> : <Menu size={26} />}
+            </button>
+          </div>
+        </div>
+
+        {isOpen && (
+          <ul className="flex flex-col md:hidden px-4 pb-4 gap-3 bg-neutral-950 text-gray-100 text-base">
+            {["Home", "Blog", "Contact"].map((item, index) => (
+              <li key={index}>
+                <Link
+                  href={item === "Home" ? "/" : `/${item.toLowerCase()}`}
+                  className="block hover:bg-neutral-800 py-2 px-2 rounded-md transition"
+                  onClick={() => setIsOpen(false)}
+                >
+                  {item}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link
+                href="/sign-up-to-trimify"
+                className="block hero mt-1 font-bold text-black bg-white hover:bg-gray-200 rounded-md py-2 px-3 transition"
+                onClick={() => setIsOpen(false)}
+              >
+                Dashboard
+              </Link>
+            </li>
+          </ul>
+        )}
+      </header>
+    );
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full select-none">
@@ -106,6 +213,17 @@ const Navbar = () => {
               </Link>
             ))}
 
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Switch to Classic Theme"
+              title="Switch to Classic Theme"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-black uppercase tracking-wider text-black bg-white border-2 border-black shadow-[3px_3px_0px_#000] hover:bg-[#FEF3C7] hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#000] transition-all cursor-pointer"
+            >
+              <Palette className="w-3.5 h-3.5 stroke-[2.5]" aria-hidden="true" />
+              <span>CLASSIC</span>
+            </button>
+
             <Link
               href="/sign-up-to-trimify"
               className="relative ml-2 inline-flex items-center gap-2 px-5 py-2 text-sm font-black uppercase tracking-wider text-white bg-[#EF4444] border-3 border-black shadow-[4px_4px_0px_#000] hover:shadow-[6px_6px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#000] rotate-[-1deg] hover:rotate-0 transition-all duration-150 group"
@@ -116,6 +234,15 @@ const Navbar = () => {
           </div>
 
           <div className="flex md:hidden items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Switch to Classic Theme"
+              className="inline-flex items-center gap-1 text-xs font-black uppercase px-2 py-1.5 bg-white text-black border-2 border-black shadow-[2px_2px_0px_#000] active:translate-y-0.5 cursor-pointer"
+            >
+              <Palette className="w-3.5 h-3.5 stroke-[2.5]" aria-hidden="true" />
+              <span>CLASSIC</span>
+            </button>
             <button
               title="Toggle mobile menu"
               aria-label="Toggle mobile menu"

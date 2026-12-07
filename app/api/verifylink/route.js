@@ -112,7 +112,6 @@ export async function POST(req) {
         });
 
     } catch (err) {
-        console.log(err);
         return NextResponse.json({ error: "Database connection error" })
     }
 

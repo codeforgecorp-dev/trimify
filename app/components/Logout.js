@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 import { toast } from "react-toastify";
-import { ChevronDown, User, Trash2, LogOut, Link as LinkIcon, Sparkles } from "lucide-react";
+import { ChevronDown, User, Trash2, LogOut, Link as LinkIcon, Sparkles, Palette } from "lucide-react";
+import { useTheme } from "./ThemeContext";
 
 const Logout = ({
   username,
@@ -15,6 +16,7 @@ const Logout = ({
 }) => {
   const { data: session } = useSession();
   const [dropDown, setDropDown] = useState(false);
+  const { isClassic, toggleTheme } = useTheme();
 
   const handleLogout = () => {
     localStorage.removeItem("Token");
@@ -36,6 +38,93 @@ const Logout = ({
     }, 1000);
   };
 
+  if (isClassic) {
+    return (
+      <div className="nav bg-gray-800 md:border-b md:border-gray-300 text-gray-800">
+        <div className="flex justify-between items-center px-4 py-3 h-[62px] relative ml-2 md:ml-8">
+          {/* Logo */}
+          <div className="flex items-center">
+            <Link href="/">
+              <Image src="/brandLogo2.png" className="md:w-[50px] md:h-[50px] h-[40px] w-[40px] rounded-full" width={50} height={50} alt="logo" />
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Switch to Retro Theme"
+              title="Switch to Retro Theme"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md bg-gray-700 text-yellow-300 hover:bg-gray-600 transition cursor-pointer"
+            >
+              <Palette className="w-4 h-4" />
+              <span className="hidden sm:inline">Retro UI</span>
+            </button>
+
+            {/* Dropdown */}
+            <div className="relative">
+              <div
+                className="flex items-center gap-2 cursor-pointer px-3 py-2 rounded-md bg-gray-100 transition-all duration-300 hover:bg-gray-200"
+                onClick={() => setDropDown(!dropDown)}
+              >
+                {analyticsPage ? (
+                  <>
+                    <Image src="/link.png" className="w-[28px] h-[28px]" width={32} height={32} alt="user" />
+                    <span className="font-medium text-gray-800">{shortName}</span>
+                  </>
+                ) : (
+                  <>
+                    <Image src="/user.png" width={32} height={32} alt="user" className="rounded-full" />
+                    <span className="font-medium text-gray-800">{username}</span>
+                  </>
+                )}
+
+                {analyticsPage ? null : (
+                  <svg
+                    className={`w-4 h-4 transform transition-transform duration-200 ${dropDown ? "rotate-180" : "rotate-0"}`}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                )}
+              </div>
+
+              {analyticsPage ? null : (
+                <ul
+                  className={`absolute right-0 mt-2 w-48 bg-white shadow-lg rounded-lg z-50 border border-gray-200 transform origin-top transition-all duration-200 ${
+                    dropDown ? "scale-y-100 opacity-100" : "scale-y-0 opacity-0 pointer-events-none"
+                  }`}
+                >
+                  <li
+                    className="px-4 py-2 hover:bg-gray-100 text-sm text-gray-700 cursor-pointer transition"
+                    onClick={() => setshowPersonalDetails((prev) => !prev)}
+                  >
+                    Personal Details
+                  </li>
+                  <li
+                    className="px-4 py-2 hover:bg-gray-100 text-sm text-gray-700 cursor-pointer transition"
+                    onClick={() => setshowDeleteConfirmation((prev) => !prev)}
+                  >
+                    Delete All
+                  </li>
+                  <li
+                    onClick={handleLogout}
+                    className="px-4 py-2 hover:bg-red-100 text-sm text-red-600 cursor-pointer transition font-semibold"
+                  >
+                    Logout
+                  </li>
+                </ul>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <header className="sticky top-0 z-40 w-full select-none bg-[#FACC15] border-b-4 border-black shadow-[0px_4px_0px_#000]">
       <div className="max-w-7xl mx-auto flex justify-between items-center px-4 py-2.5 h-[64px]">
@@ -56,8 +145,20 @@ const Logout = ({
           </span>
         </Link>
 
-        {/* User Pill & Dropdown */}
-        <div className="relative">
+        {/* User Pill & Theme Toggle */}
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Switch to Classic Theme"
+            title="Switch to Classic Theme"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 bg-white border-2 border-black shadow-[3px_3px_0px_#000] hover:bg-[#FEF3C7] font-bungee text-[11px] text-black cursor-pointer"
+          >
+            <Palette className="w-3.5 h-3.5 stroke-[2.5]" />
+            <span className="hidden sm:inline">CLASSIC</span>
+          </button>
+
+          <div className="relative">
           <button
             type="button"
             className="flex items-center gap-2 px-3 py-1.5 bg-white border-2 border-black shadow-[3px_3px_0px_#000] hover:shadow-[4px_4px_0px_#000] hover:-translate-y-0.5 active:translate-y-0.5 transition-all cursor-pointer"
@@ -133,6 +234,7 @@ const Logout = ({
               </li>
             </ul>
           )}
+          </div>
         </div>
       </div>
     </header>

@@ -171,7 +171,7 @@ export async function POST(req) {
         return NextResponse.json({ success: 200, msg: "OTP sent Successfully", username:checkEmail.Username })
 
     } catch (err) {
-        console.log(err)
+        
         return NextResponse.json({ error: 500, msg: err.message })
     }
 }

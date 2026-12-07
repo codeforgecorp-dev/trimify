@@ -5,8 +5,10 @@ import { ToastContainer, toast } from "react-toastify";
 import Loader from "../components/Loader";
 import { motion } from "framer-motion";
 import { BarChart2, Flame, ArrowRight, Zap } from "lucide-react";
+import { useTheme } from "./ThemeContext";
 
 const Counter = () => {
+  const { isClassic } = useTheme();
   const [loading, setloading] = useState(false);
   const [shortName, setshortName] = useState("");
   const [On, setOn] = useState(false);
@@ -51,6 +53,76 @@ const Counter = () => {
       });
     }
   };
+
+  if (isClassic) {
+    return (
+      <>
+        <ToastContainer className={"pt-12"} />
+        <div
+          className="relative w-full bg-slate-900 flex justify-center items-center p-4"
+          style={{ minHeight: "calc(100vh - 142px)", height: "full" }}
+        >
+          <div className="flex flex-col z-10 bg-slate-700 sm:max-w-[50vh] md:max-w-[90vh] justify-center items-center min-h-[70vh] p-3 w-full text-white gap-6 rounded-2xl shadow-lg shadow-gray-600">
+            <h1 className="text-xl bree md:bree-bold md:text-3xl">
+              Write the Short Name or Short URL
+            </h1>
+            <input
+              aria-label="Enter the Short Name or Short URL"
+              type="url"
+              title="Enter the Short Name or Short URL"
+              name="shortName"
+              autoComplete="on"
+              className="bg-gray-800 z-2 focus:scale-102 font-bold outline-purple-700 rounded-2xl max-w-[80vh] w-full text-gray-white px-4 py-5 shadow-2xs shadow-white transition-all duration-300 ease-in-out"
+              placeholder="Enter the Short Name or Short URL"
+              onChange={(e) => setshortName(e.target.value)}
+              value={shortName}
+            />
+            <button
+              title="Count the clicks on the short URL"
+              aria-label="Count the clicks on the short URL"
+              className={
+                loading
+                  ? "md:max-w-[79vh] max-w-[75vh] w-full sm:rounded-xl rounded-[5px] cursor-not-allowed z-2 p-4 shadow-2xs shadow-white text-xl roboto-bold text-red-900 bg-white transition-all duration-400 ease-in-out"
+                  : "bg-purple-700 md:max-w-[79vh] max-w-[75vh] w-full sm:rounded-xl rounded-[5px] cursor-pointer z-2 p-4 shadow-2xs shadow-white text-xl text-white roboto-bold hover:text-red-900 hover:bg-white transition-all duration-400 ease-in-out hover:scale-102"
+              }
+              onClick={handleCount}
+              disabled={loading}
+            >
+              {loading ? "Counting clicks..." : "Count the clicks"}
+            </button>
+            {loading && <Loader />}
+            {On && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1 }}
+                className="text-xl z-2 font-extrabold text-black text-center flex items-center justify-center gap-2"
+              >
+                <p className="roboto-bold text-black text-2xl">
+                  The number of clicks on this short urls are:{" "}
+                  <span className="underline text-white"><b>{Msg}</b></span>
+                </p>
+              </motion.div>
+            )}
+            <div className="border-2 border-gray-900 w-full mt-4 flex flex-col justify-center items-center p-2 gap-3 rounded-lg max-w-[77vh] bg-slate-50">
+              <h2 className="text-center text-2xl font-semibold text-black">
+                Want to see more analytics of short url??
+              </h2>
+              <button
+                title="Signup to create custom short URLs"
+                aria-label="Signup to create custom short URLs"
+                className="text-xl font-semibold bg-slate-900 text-white p-3 rounded-xl hover:scale-102 transition-all duration-300 ease-in-out hover:text-white hover:bg-purple-700"
+              >
+                <Link href="/sign-up-to-trimify">Signup now</Link>
+              </button>
+            </div>
+          </div>
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,#3b82f6,transparent)] opacity-30"></div>
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom,#9333ea,transparent)] opacity-20"></div>
+        </div>
+      </>
+    );
+  }
 
   return (
     <>

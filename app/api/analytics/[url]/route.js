@@ -5,7 +5,7 @@ import { Url } from "@/app/models/Url";
 export async function GET(request, { params }) {
   const resolvedParams = await params;
   const { url: shortName } = resolvedParams;
-  console.log(shortName)
+
 
 
   await connectDB();

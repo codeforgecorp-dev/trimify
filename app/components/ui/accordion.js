@@ -3,6 +3,7 @@ import * as React from "react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/app/lib/utils";
+import { useTheme } from "../ThemeContext";
 
 const Accordion = AccordionPrimitive.Root;
 
@@ -11,21 +12,30 @@ const AccordionItem = React.forwardRef(({ className, ...props }, ref) => (
 ));
 AccordionItem.displayName = "AccordionItem";
 
-const AccordionTrigger = React.forwardRef(({ className, children, ...props }, ref) => (
-  <AccordionPrimitive.Header className="flex">
-    <AccordionPrimitive.Trigger
-      ref={ref}
-      className={cn(
-        "flex flex-1 items-center justify-between py-4 text-sm font-medium transition-all text-left [&[data-state=open]>svg]:rotate-180 cursor-pointer",
-        className
-      )}
-      {...props}
-    >
-      {children}
-      <ChevronDown className="h-5 w-5 shrink-0 text-black stroke-[3] transition-transform duration-200" />
-    </AccordionPrimitive.Trigger>
-  </AccordionPrimitive.Header>
-));
+const AccordionTrigger = React.forwardRef(({ className, children, ...props }, ref) => {
+  const { isClassic } = useTheme();
+  return (
+    <AccordionPrimitive.Header className="flex">
+      <AccordionPrimitive.Trigger
+        ref={ref}
+        className={cn(
+          "flex flex-1 items-center justify-between py-4 text-sm font-medium transition-all text-left [&[data-state=open]>svg]:rotate-180 cursor-pointer",
+          className
+        )}
+        {...props}
+      >
+        {children}
+        <ChevronDown
+          className={
+            isClassic
+              ? "h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200"
+              : "h-5 w-5 shrink-0 text-black stroke-[3] transition-transform duration-200"
+          }
+        />
+      </AccordionPrimitive.Trigger>
+    </AccordionPrimitive.Header>
+  );
+});
 AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName;
 
 const AccordionContent = React.forwardRef(({ className, children, ...props }, ref) => (

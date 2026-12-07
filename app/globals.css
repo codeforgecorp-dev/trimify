@@ -369,3 +369,37 @@ html {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Classic (trimify_ew) Theme Overrides */
+html[data-theme="classic"] {
+  --card: 30 30 30;
+  --card-foreground: 230 230 230;
+  --muted-foreground: 160 160 160;
+  font-family: var(--font-poppins);
+  background-color: #ffffff;
+  color: #171717;
+}
+
+html[data-theme="classic"] body {
+  background-color: #ffffff;
+  color: #171717;
+}
+
+html[data-theme="classic"] .hero {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+
+html[data-theme="classic"] .poppins-semi {
+  font-family: var(--font-poppins);
+  font-weight: 500;
+}
+
+html[data-theme="classic"] .poppins-bold {
+  font-family: var(--font-poppins);
+  font-weight: 700;
+}
+
+html[data-theme="classic"] .inter-semi {
+  font-family: var(--font-inter);
+  font-weight: 900;
+}
