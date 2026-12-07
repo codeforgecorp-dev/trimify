@@ -2,58 +2,67 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import FeedbackSection from "@/app/components/FeedbackSection";
- 
+import { createArticleSchema, createBreadcrumbSchema } from "@/app/lib/schema";
+
+const TITLE = "CapCut Pro 2026 Video Editing Guide | Trimify Blog";
+const DESCRIPTION =
+  "Explore our CapCut Pro 2026 video editing guide covering AI tools, timeline features, templates, and creator workflows for mobile and desktop editors.";
+
 export const metadata = {
-  keywords: [
-    "CapCut Pro free download",
-    "CapCut Pro 2026 android",
-    "CapCut premium features",
-    "Best video editing software 2026",
-    "CapCut AI video editing",
-    "Trimify blog video editing",
-    "How to download CapCut Pro Mobile",
-  ],
-  title: "Download CapCut Pro 2026 for Android Free | Ultimate Video Editing Guide",
-  description:
-    "Explore the ultimate guide to CapCut Pro 2026. Discover its groundbreaking AI features, professional tools, and get the free download link for PC and Mobile.",
-  icons: {
-    icon: "/favicon.ico",
-  },
-  metadataBase: new URL("https://www.trimy.me"),
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
-    canonical: "https://www.trimy.me/blog/capcut-premium-for-free_06",
+    canonical: "https://trimy.me/blog/capcut-premium-for-free_06",
   },
   openGraph: {
-    title: "Download CapCut Pro 2026 for Free | Ultimate Video Editing Guide",
-    description:
-      "Explore the ultimate guide to CapCut Pro 2026. Discover its groundbreaking AI features, professional tools, and get the free download link for PC and Mobile.",
-    url: "https://www.trimy.me/blog/capcut-premium-for-free_06",
-    siteName: "Trimify - The Ultimate URL Shortener & Blog",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "https://trimy.me/blog/capcut-premium-for-free_06",
+    siteName: "Trimify",
     images: [
       {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "CapCut Pro 2026 Download Guide",
+        url: "/Capcut-pro.png",
+        width: 800,
+        height: 450,
+        alt: "CapCut Pro 2026 Video Editor interface guide",
       },
     ],
     locale: "en-US",
-    type: "website",
+    type: "article",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Download CapCut Pro 2026 for Free | Ultimate Video Editing Guide",
-    description:
-      "Unlock advanced video editing with CapCut Pro 2026. Learn about the newest AI tools and download the pro version today.",
-    images: ["/og-image.png"],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/Capcut-pro.png"],
   },
 };
 
 const page = () => {
+  const articleSchema = createArticleSchema({
+    headline: "Download CapCut Pro 2026 for Android Free: The Ultimate Video Editing Guide",
+    description: DESCRIPTION,
+    url: "https://trimy.me/blog/capcut-premium-for-free_06",
+    image: "/Capcut-pro.png",
+    datePublished: "2026-01-10",
+    dateModified: "2026-01-15",
+  });
+  const breadcrumbSchema = createBreadcrumbSchema([
+    { name: "Home", url: "https://trimy.me" },
+    { name: "Blog", url: "https://trimy.me/blog" },
+    { name: "CapCut Pro 2026 Guide", url: "https://trimy.me/blog/capcut-premium-for-free_06" },
+  ]);
 
   return (
     <>
-  
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <div className="md:flex md:justify-end md:m-8 md:float-right gap-4">
         {/* Main Article Section */}
         <article className="article md:w-[60%] flex flex-col gap-6 bg-white shadow-sm border border-gray-100 rounded-xl p-6 mt-8 md:mt-0 text-gray-800 leading-relaxed tracking-wide">

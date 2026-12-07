@@ -873,7 +873,8 @@ export default function Page() {
                             className="w-7 h-7 border border-black"
                             width={28}
                             height={28}
-                            alt="favicon"
+                            loading="lazy"
+                            alt={`${domain} website favicon`}
                           />
                           <span className="font-bungee text-sm sm:text-base text-black">
                             {domain}
@@ -941,6 +942,7 @@ export default function Page() {
                         <Link
                           href={items.fullShortUrl}
                           target="_blank"
+                          rel="noopener noreferrer"
                           className="font-bungee text-base sm:text-lg text-[#EF4444] hover:text-black underline break-all"
                         >
                           {items.fullShortUrl}
@@ -948,6 +950,7 @@ export default function Page() {
                         <Link
                           href={items.LongUrl}
                           target="_blank"
+                          rel="noopener noreferrer"
                           className="font-space text-xs sm:text-sm font-bold text-black/60 hover:text-black truncate"
                         >
                           {truncateUrl(items.LongUrl)}

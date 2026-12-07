@@ -1,33 +1,28 @@
 import React from "react";
 import { Sparkles, ShieldCheck, Heart, User, MapPin, Zap } from "lucide-react";
+import { createBreadcrumbSchema } from "@/app/lib/schema";
+
+const TITLE = "About Trimify – Fast, Free URL Shortener & Link Analytics";
+const DESCRIPTION =
+  "Learn about Trimify, a fast free URL shortener built for creators, marketers, and businesses with sub-100ms redirects, custom aliases, QR codes, and analytics.";
 
 export const metadata = {
-  title: "About Us | Trimify",
-  description:
-    "Learn more about Trimify, a modern URL shortener built with Next.js, MongoDB, and high-performance redirect techniques.",
-  keywords: [
-    "about Trimify",
-    "URL shortener company",
-    "link shortener service",
-    "trusted URL shortener",
-    "Trimify team",
-    "Trimify developer",
-  ],
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
-    canonical: "/about",
+    canonical: "https://trimy.me/about",
   },
   openGraph: {
-    title: "About Trimify – The Maximalist URL Shortener",
-    description:
-      "Learn more about Trimify, a modern URL shortener built with Next.js and MongoDB.",
-    url: "/about",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "https://trimy.me/about",
     siteName: "Trimify",
     images: [
       {
         url: "/og-image.png",
-        width: 800,
-        height: 600,
-        alt: "Trimify logo",
+        width: 1024,
+        height: 1024,
+        alt: "Trimify URL Shortener",
       },
     ],
     locale: "en-US",
@@ -35,16 +30,25 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "About – Trimify",
-    description:
-      "Learn more about Trimify, a modern URL shortener built with Next.js and MongoDB.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["/og-image.png"],
   },
 };
 
 const About = () => {
+  const breadcrumbSchema = createBreadcrumbSchema([
+    { name: "Home", url: "https://trimy.me" },
+    { name: "About Us", url: "https://trimy.me/about" },
+  ]);
+
   return (
-    <main className="min-h-[calc(100vh-142px)] w-full bg-halftone-warm py-12 px-4 sm:px-6 select-none">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <main className="min-h-[calc(100vh-142px)] w-full bg-halftone-warm py-12 px-4 sm:px-6 select-none">
       <div className="max-w-4xl mx-auto bg-white border-4 border-black shadow-[8px_8px_0px_#000] p-6 sm:p-10">
         {/* Header Tag */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b-3 border-black">
@@ -126,6 +130,7 @@ const About = () => {
         </div>
       </div>
     </main>
+    </>
   );
 };
 

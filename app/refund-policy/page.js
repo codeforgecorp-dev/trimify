@@ -1,36 +1,28 @@
-import Script from "next/script";
+import { createBreadcrumbSchema } from "@/app/lib/schema";
+
+const TITLE = "Refund Policy – Billing & Eligibility Terms | Trimify";
+const DESCRIPTION =
+  "Read Trimify's Refund Policy for premium plans and lifetime passes. Understand eligibility for verified non-delivery, timelines, and how to submit a claim.";
 
 export const metadata = {
-  title: "Refund Policy | Trimify",
-  description:
-    "Read Trimify's Refund Policy. All purchases are non-refundable except in verified cases of non-delivery. Learn about refund eligibility, proof requirements, and timelines.",
-  keywords: [
-    "Trimify refund policy",
-    "refund policy",
-    "non refundable policy",
-    "Trimify payments",
-    "SaaS refund policy",
-    "digital services refund policy",
-  ],
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
     canonical: "https://trimy.me/refund-policy",
   },
   openGraph: {
-    title: "Refund Policy | Trimify",
-    description:
-      "Official Refund Policy of Trimify. Refunds are only issued in verified cases of non-delivery.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: "https://trimy.me/refund-policy",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Trimify logo" }],
+    images: [{ url: "/og-image.png", width: 1024, height: 1024, alt: "Trimify Refund Policy" }],
     siteName: "Trimify",
+    locale: "en-US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Refund Policy | Trimify",
-    description:
-      "Official Refund Policy of Trimify. Refunds are only issued in verified cases of non-delivery.",
-    site: "@trimify",
-    creator: "@trimify",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["/og-image.png"],
   },
   robots: {
@@ -40,12 +32,16 @@ export const metadata = {
 };
 
 const RefundPolicyPage = () => {
-  const getStructuredData = () => ({
+  const breadcrumbSchema = createBreadcrumbSchema([
+    { name: "Home", url: "https://trimy.me" },
+    { name: "Refund Policy", url: "https://trimy.me/refund-policy" },
+  ]);
+
+  const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: "Refund Policy",
-    description:
-      "Refund Policy for Trimify. Purchases are non-refundable except in verified cases of non-delivery.",
+    description: DESCRIPTION,
     url: "https://trimy.me/refund-policy",
     publisher: {
       "@type": "Organization",
@@ -53,14 +49,17 @@ const RefundPolicyPage = () => {
       url: "https://trimy.me",
     },
     inLanguage: "en",
-  });
+  };
 
   return (
     <>
-      <Script
-        id="refund-structured-data"
+      <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(getStructuredData()) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <div className="min-h-screen bg-halftone-warm text-black p-4 sm:p-8 md:p-12 select-none">
         <div className="max-w-4xl mx-auto bg-white border-4 border-black shadow-[8px_8px_0px_#000] p-6 sm:p-10 md:p-12">

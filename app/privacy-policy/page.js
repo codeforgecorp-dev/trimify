@@ -1,36 +1,36 @@
+import { createBreadcrumbSchema } from "@/app/lib/schema";
+
+const TITLE = "Privacy Policy – GDPR & CCPA Data Protection | Trimify";
+const DESCRIPTION =
+  "Read the Trimify Privacy Policy to learn how we handle account data, shortened links, cookies, JWT authentication, and your GDPR and CCPA privacy rights.";
+
 export const metadata = {
-  title: "Trimify Privacy Policy - Short Links with UTM building",
-  description:
-    "Trimify Privacy Policy explains how we collect, use, and protect your data, including GDPR and CCPA compliance, cookies, JWT authentication, and user rights.",
-  keywords: [
-    "Trimify privacy policy",
-    "GDPR compliance",
-    "CCPA compliance",
-    "link shortener",
-    "user data protection",
-    "URL shortener privacy",
-  ],
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: "https://trimy.me/privacy-policy" },
   openGraph: {
-    title: "Trimify Privacy Policy - Short Links with UTM building",
-    description:
-      "Trimify Privacy Policy explains how we collect, use, and protect your data, including GDPR and CCPA compliance, cookies, JWT authentication, and user rights.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: "https://trimy.me/privacy-policy",
-    siteName: "Trimify - The Ultimate URL Shortener",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Trimify logo" }],
+    siteName: "Trimify",
+    images: [{ url: "/og-image.png", width: 1024, height: 1024, alt: "Trimify Privacy Policy" }],
     locale: "en-US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Trimify Privacy Policy - GDPR & CCPA Compliant",
-    description:
-      "Trimify Privacy Policy explains how we collect, use, and protect your data, including GDPR and CCPA compliance, cookies, JWT authentication, and user rights.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["/og-image.png"],
   },
 };
 
 const PrivacyPolicy = () => {
+  const breadcrumbSchema = createBreadcrumbSchema([
+    { name: "Home", url: "https://trimy.me" },
+    { name: "Privacy Policy", url: "https://trimy.me/privacy-policy" },
+  ]);
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -76,10 +76,13 @@ const PrivacyPolicy = () => {
 
   return (
     <>
-      {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <div className="min-h-screen bg-halftone-warm text-black p-4 sm:p-8 md:p-12 select-none">
         <div className="max-w-4xl mx-auto bg-white border-4 border-black shadow-[8px_8px_0px_#000] p-6 sm:p-10 md:p-12">

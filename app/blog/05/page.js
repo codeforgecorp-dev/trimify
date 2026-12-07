@@ -1,55 +1,70 @@
-import React from 'react'
+import React from "react";
+import { createArticleSchema, createBreadcrumbSchema } from "@/app/lib/schema";
+
+const TITLE = "Use Cases of URL Shorteners in Marketing | Trimify Blog";
+const DESCRIPTION =
+  "Discover practical use cases of URL shorteners across social media, SMS campaigns, print QR codes, email newsletters, and affiliate link analytics.";
+
 export const metadata = {
-  keywords: [
-    "url shortener use cases",
-    "how to use url shorteners",
-    "url shortening benefits",
-    "url shortener examples",
-    "Trimify url shortener use cases",
-    "marketing url short links",
-    "social media url shortener",
-  ],
-  title: "Use Case of URL Shorteners | Trimify-Blog",
-    description:
-      "Discover various use cases of URL shorteners across marketing, social media, analytics, and more. Learn how Trimify enhances link management and tracking for users.",
-  icons: {
-    icon: "/favicon.ico", // favicon
-  },
-  metadataBase: new URL("https://www.trimy.me"), // Replace with your domain later
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
-    canonical: "https://www.trimy.me/blog/05",
+    canonical: "https://trimy.me/blog/05",
   },
   openGraph: {
-    title: "Use Case of URL Shorteners | Trimify-Blog",
-    description:
-      "Discover various use cases of URL shorteners across marketing, social media, analytics, and more. Learn how Trimify enhances link management and tracking for users.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: "https://trimy.me/blog/05",
-    siteName: "Trimify - The Ultimate and Free URL Shortener",
+    siteName: "Trimify",
     images: [
       {
         url: "/og-image.png",
-        width: 800,
-        height: 600,
-        alt: "Trimify logo",
+        width: 1024,
+        height: 1024,
+        alt: "Use Cases of URL Shorteners in Marketing",
       },
     ],
     locale: "en-US",
-    type: "website",
+    type: "article",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Use Case of URL Shorteners | Trimify-Blog",
-    description:
-      "Discover various use cases of URL shorteners across marketing, social media, analytics, and more. Learn how Trimify enhances link management and tracking for users.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["/og-image.png"],
   },
 };
-const page = () => {
-  return (
-    <div className='min-h-[80.8vh] w-full flex justify-center '>
-      <h2 className='bg-gray-100 text-2xl bree-bold max-h-fit mt-60 p-4 rounded-lg'>Publishing Soon...</h2>
-    </div>
-  )
-}
 
-export default page
+const page = () => {
+  const articleSchema = createArticleSchema({
+    headline: "Use Cases of URL Shorteners in Marketing",
+    description: DESCRIPTION,
+    url: "https://trimy.me/blog/05",
+    image: "/og-image.png",
+  });
+  const breadcrumbSchema = createBreadcrumbSchema([
+    { name: "Home", url: "https://trimy.me" },
+    { name: "Blog", url: "https://trimy.me/blog" },
+    { name: "Use Cases of URL Shorteners", url: "https://trimy.me/blog/05" },
+  ]);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <div className="min-h-[80.8vh] w-full flex justify-center">
+        <h1 className="bg-gray-100 text-2xl bree-bold max-h-fit mt-60 p-4 rounded-lg">
+          Use Cases of URL Shorteners — Publishing Soon...
+        </h1>
+      </div>
+    </>
+  );
+};
+
+export default page;

@@ -31,8 +31,9 @@ AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName;
 const AccordionContent = React.forwardRef(({ className, children, ...props }, ref) => (
   <AccordionPrimitive.Content
     ref={ref}
+    forceMount
     className={cn(
-      "overflow-hidden text-sm",
+      "overflow-hidden text-sm data-[state=closed]:hidden",
       "data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up",
       className
     )}

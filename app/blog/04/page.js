@@ -2,54 +2,65 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import FeedbackSection from "@/app/components/FeedbackSection";
+import { createArticleSchema, createBreadcrumbSchema } from "@/app/lib/schema";
+
+const TITLE = "Free vs Premium URL Shorteners Compared | Trimify Blog";
+const DESCRIPTION =
+  "Compare free vs premium URL shorteners across custom aliases, analytics, link limits, QR codes, and security to pick the best platform for your links.";
+
 export const metadata = {
-  keywords: [
-    "free vs premium url shorteners",
-    "url shortener comparison",
-    "best url shorteners 2025",
-    "premium url shortener features",
-    "free url shortener benefits",
-    "Trimify free url shortener",
-    "url shortening options",
-  ],
-  title: "Free vs Premium URL Shorteners | Trimify-Blog",
-    description:
-      "Explore the differences between free and premium URL shorteners. Learn which features matter and why Trimify offers the best value with premium features at no cost.",
-  icons: {
-    icon: "/favicon.ico", // favicon
-  },
-  metadataBase: new URL("https://www.trimy.me"), // Replace with your domain later
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
-    canonical: "https://www.trimy.me/blog/04",
+    canonical: "https://trimy.me/blog/04",
   },
   openGraph: {
-    title: "Free vs Premium URL Shorteners | Trimify-Blog",
-    description:
-      "Explore the differences between free and premium URL shorteners. Learn which features matter and why Trimify offers the best value with premium features at no cost.",
-    url: "https://www.trimy.me/blog/04",
-    siteName: "Trimify - The Ultimate and Free URL Shortener",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "https://trimy.me/blog/04",
+    siteName: "Trimify",
     images: [
       {
-        url: "/og-image.png", // Recommended: 1200x630 og-image instead of favicon
-        width: 800,
+        url: "/FVPUS.png",
+        width: 600,
         height: 600,
-        alt: "Trimify logo",
+        alt: "Free vs Premium URL Shorteners comparison graphic",
       },
     ],
     locale: "en-US",
-    type: "website",
+    type: "article",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free vs Premium URL Shorteners | Trimify-Blog",
-    description:
-      "Explore the differences between free and premium URL shorteners. Learn which features matter and why Trimify offers the best value with premium features at no cost.",
-    images: ["/og-image.png"],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/FVPUS.png"],
   },
 };
+
 const page = () => {
+  const articleSchema = createArticleSchema({
+    headline: "Free vs Premium URL Shorteners: Which One Should You Choose?",
+    description: DESCRIPTION,
+    url: "https://trimy.me/blog/04",
+    image: "/FVPUS.png",
+  });
+  const breadcrumbSchema = createBreadcrumbSchema([
+    { name: "Home", url: "https://trimy.me" },
+    { name: "Blog", url: "https://trimy.me/blog" },
+    { name: "Free vs Premium URL Shorteners", url: "https://trimy.me/blog/04" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <div className="md:flex md:justify-end md:m-8   md:float-right gap-4">
         <article className="article  md:w-[60%] flex flex-col gap-6 bg-gray-50 p-4 mt-8 md:mt-0">
           <h1 className="text-4xl font-bold bree-bold text-center">
@@ -59,14 +70,15 @@ const page = () => {
             src="/FVPUS.png"
             width={600}
             height={600}
+            priority
             className="mx-auto"
-            alt="Free vs Premium URL Shorteners"
+            alt="Free vs Premium URL Shorteners feature comparison"
           />
 
           <div className="p-4">
-            <h1 className="text-3xl font-bold mb-4">
+            <h2 className="text-3xl font-bold mb-4">
               Free vs Premium URL Shorteners: Which One Should You Choose?
-            </h1>
+            </h2>
 
             <p className="mb-4 font-semibold">
               URL shorteners are essential tools for digital marketers, content

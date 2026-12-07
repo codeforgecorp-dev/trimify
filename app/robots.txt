@@ -3,6 +3,15 @@ Allow: /
 
 Disallow: /user
 Disallow: /user/
-Disallow:/admin
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+Disallow: /login
+Disallow: /sign-up-to-trimify
+Disallow: /reset_password
+Disallow: /ad
+Disallow: /p/
+Disallow: /link-expired
+Disallow: /not-found
 
-Sitemap: https://www.trimy.me/sitemap.xml
+Sitemap: https://trimy.me/sitemap.xml

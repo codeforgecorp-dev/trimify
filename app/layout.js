@@ -5,39 +5,12 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Roboto, Bree_Serif, Poppins, Inter, Space_Grotesk, Bungee } from "next/font/google";
 
-const roboto = Roboto({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-roboto",
-});
-
-const bree = Bree_Serif({
-  subsets: ["latin"],
-  weight: ["400"],
-  display: "swap",
-  variable: "--font-bree",
-});
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  variable: "--font-poppins",
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  display: "swap",
-});
-
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
   weight: ["400", "500", "600", "700"],
   display: "swap",
+  preload: true,
 });
 
 const bungee = Bungee({
@@ -45,6 +18,39 @@ const bungee = Bungee({
   variable: "--font-bungee",
   weight: ["400"],
   display: "swap",
+  preload: true,
+});
+
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  display: "swap",
+  preload: false,
+  variable: "--font-roboto",
+});
+
+const bree = Bree_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  display: "swap",
+  preload: false,
+  variable: "--font-bree",
+});
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  variable: "--font-poppins",
+  weight: ["400", "600", "700"],
+  display: "swap",
+  preload: false,
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  weight: ["400", "600", "700"],
+  display: "swap",
+  preload: false,
 });
 
 export const viewport = {
@@ -54,10 +60,17 @@ export const viewport = {
 };
 
 export const metadata = {
-  manifest: "/manifest.json",
+  metadataBase: new URL("https://trimy.me"),
+  manifest: "/site.webmanifest",
   icons: {
-    icon: "/favicon.ico",
-    apple: "/og-image.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
 };
 
@@ -69,7 +82,6 @@ export default function RootLayout({ children }) {
     >
       <head>
         <meta name="p:domain_verify" content="51adef505cfa5c693c3802397e72d16d" />
-        <link rel="icon" href="/favicon.png" type="image/png" />
 
         <Script
           async

@@ -1,33 +1,28 @@
 import React from "react";
-import Image from "next/image";
-import { Mail, Phone, MessageSquare, Sparkles, Send, ArrowUpRight } from "lucide-react";
+import { Mail, Phone, MessageSquare, Sparkles, ArrowUpRight } from "lucide-react";
+import { createBreadcrumbSchema } from "@/app/lib/schema";
+
+const TITLE = "Contact Trimify Support – Email, Phone & WhatsApp";
+const DESCRIPTION =
+  "Contact Trimify support for URL shortener help, feedback, bug reports, or enterprise requests. Reach our team quickly via email, phone, or WhatsApp.";
 
 export const metadata = {
-  title: "Contact Us | Trimify",
-  description:
-    "Get in touch with Trimify for feedback and support. Contact us via email, phone, or WhatsApp. We are always waiting for your feedback!",
-  keywords: [
-    "contact Trimify",
-    "support URL shortener",
-    "customer service Trimify",
-    "URL shortener help",
-    "contact link shortener",
-  ],
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
     canonical: "https://trimy.me/contact",
   },
   openGraph: {
-    title: "Contact Trimify Support",
-    description:
-      "Get in touch with Trimify for feedback and technical support. Direct channels for email, phone, and WhatsApp.",
-    url: "/contact",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "https://trimy.me/contact",
     siteName: "Trimify",
     images: [
       {
         url: "/og-image.png",
-        width: 800,
-        height: 600,
-        alt: "Trimify logo",
+        width: 1024,
+        height: 1024,
+        alt: "Contact Trimify Support",
       },
     ],
     locale: "en-US",
@@ -35,15 +30,25 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact – Trimify",
-    description: "Get in touch with Trimify for feedback and support.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["/og-image.png"],
   },
 };
 
 const Contact = () => {
+  const breadcrumbSchema = createBreadcrumbSchema([
+    { name: "Home", url: "https://trimy.me" },
+    { name: "Contact Us", url: "https://trimy.me/contact" },
+  ]);
+
   return (
-    <main
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <main
       className="min-h-[calc(100vh-142px)] w-full bg-halftone-warm py-12 px-4 sm:px-6 select-none"
       aria-label="Main contact section"
     >
@@ -79,7 +84,7 @@ const Contact = () => {
               <div className="w-12 h-12 bg-[#FACC15] border-2 border-black flex items-center justify-center mb-4 shadow-[2px_2px_0px_#000]">
                 <Mail className="w-6 h-6 text-black stroke-[2.5]" />
               </div>
-              <h3 className="font-bungee text-lg text-black mb-1">EMAIL SUPPORT</h3>
+              <h2 className="font-bungee text-lg text-black mb-1">EMAIL SUPPORT</h2>
               <p className="font-space text-xs font-bold text-black/70 mb-4">
                 Fast replies within 24 hours.
               </p>
@@ -99,7 +104,7 @@ const Contact = () => {
               <div className="w-12 h-12 bg-[#F97316] border-2 border-black flex items-center justify-center mb-4 shadow-[2px_2px_0px_#000]">
                 <Phone className="w-6 h-6 text-white stroke-[2.5]" />
               </div>
-              <h3 className="font-bungee text-lg text-black mb-1">DIRECT PHONE</h3>
+              <h2 className="font-bungee text-lg text-black mb-1">DIRECT PHONE</h2>
               <p className="font-space text-xs font-bold text-black/70 mb-4">
                 Available during standard hours.
               </p>
@@ -119,7 +124,7 @@ const Contact = () => {
               <div className="w-12 h-12 bg-[#22C55E] border-2 border-black flex items-center justify-center mb-4 shadow-[2px_2px_0px_#000]">
                 <MessageSquare className="w-6 h-6 text-white stroke-[2.5]" />
               </div>
-              <h3 className="font-bungee text-lg text-black mb-1">WHATSAPP CHAT</h3>
+              <h2 className="font-bungee text-lg text-black mb-1">WHATSAPP CHAT</h2>
               <p className="font-space text-xs font-bold text-black/70 mb-4">
                 Instant messaging & rapid queries.
               </p>
@@ -142,6 +147,7 @@ const Contact = () => {
         </div>
       </div>
     </main>
+    </>
   );
 };
 

@@ -2,55 +2,65 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import FeedbackSection from "@/app/components/FeedbackSection";
+import { createArticleSchema, createBreadcrumbSchema } from "@/app/lib/schema";
+
+const TITLE = "Why Use Short Links? Key Marketing Benefits | Trimify Blog";
+const DESCRIPTION =
+  "Discover why marketers use short links for social media, email campaigns, and print. Learn how branded URLs improve CTR, trust, and click analytics.";
+
 export const metadata = {
-  keywords: [
-    "why use short links",
-    "benefits of URL shortening",
-    "advantages of short URLs",
-    "short links for marketing",
-    "URL shortener benefits",
-    "Trimify short links",
-    "short URL advantages",
-    "URL shortening reasons",
-  ],
-  title: "Why Use Short Links? Benefits of URL Shortening | Trimify-Blog",
-  description:
-      "Discover the advantages of using short links for marketing, social media, and better user experience. Learn why URL shortening is essential in today’s digital world.",
-  icons: {
-    icon: "/favicon.ico", // favicon
-  },
-  metadataBase: new URL("https://www.trimy.me"), // Replace with your domain later
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
-    canonical: "https://www.trimy.me/blog/03",
+    canonical: "https://trimy.me/blog/03",
   },
   openGraph: {
-    title: "Why Use Short Links? Benefits of URL Shortening | Trimify-Blog",
-    description:
-      "Discover the advantages of using short links for marketing, social media, and better user experience. Learn why URL shortening is essential in today’s digital world.",
-    url: "https://www.trimy.me/blog/03",
-    siteName: "Trimify - The Ultimate and Free URL Shortener",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "https://trimy.me/blog/03",
+    siteName: "Trimify",
     images: [
       {
-        url: "/og-image.png", // Recommended: 1200x630 og-image instead of favicon
-        width: 800,
+        url: "/WTUSL.png",
+        width: 600,
         height: 600,
-        alt: "Trimify logo",
+        alt: "Why Use Short Links benefits cover image",
       },
     ],
     locale: "en-US",
-    type: "website",
+    type: "article",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Why Use Short Links? Benefits of URL Shortening | Trimify-Blog",
-    description:
-      "Discover the advantages of using short links for marketing, social media, and better user experience. Learn why URL shortening is essential in today’s digital world.",
-    images: ["/og-image.png"],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/WTUSL.png"],
   },
 };
+
 const page = () => {
+  const articleSchema = createArticleSchema({
+    headline: "Why Use Short Links? Benefits of URL Shortening",
+    description: DESCRIPTION,
+    url: "https://trimy.me/blog/03",
+    image: "/WTUSL.png",
+  });
+  const breadcrumbSchema = createBreadcrumbSchema([
+    { name: "Home", url: "https://trimy.me" },
+    { name: "Blog", url: "https://trimy.me/blog" },
+    { name: "Why Use Short Links?", url: "https://trimy.me/blog/03" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <div className="md:flex md:justify-end md:m-8   md:float-right gap-4">
         <article className="article  md:w-[60%] flex flex-col gap-6 bg-gray-50 p-4 mt-8 md:mt-0">
           <h1 className="text-4xl font-bold bree-bold text-center">
@@ -60,8 +70,9 @@ const page = () => {
             src="/WTUSL.png"
             width={600}
             height={600}
+            priority
             className="mx-auto"
-            alt="Why to use short links"
+            alt="Infographic showing key benefits of using short links"
           />
 
           <h2 className="roboto-bold text-xl">

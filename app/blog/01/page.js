@@ -2,53 +2,65 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import FeedbackSection from "@/app/components/FeedbackSection";
+import { createArticleSchema, createBreadcrumbSchema } from "@/app/lib/schema";
+
+const TITLE = "Top 5 Best URL Shorteners of 2025 | Trimify Blog";
+const DESCRIPTION =
+  "Compare the top 5 URL shorteners of 2025 including Trimify, Bitly, TinyURL, Rebrandly, and BL.INK with features, pricing, custom aliases, and analytics.";
+
 export const metadata = {
-  keywords: [
-    "Top 5 URL Shorteners 2025",
-    "Best URL Shorteners",
-    "Link Shorteners 2025",
-    "Which Link Shortener is good",
-    "Which URL Shortener is good",
-  ],
-  title: "Top 5 URL Shorteners 2025 | Trimify-Blog",
-    description:
-      "Discover the top 5 URL shorteners of 2025 with detailed feature breakdowns, pricing, customization options, and analytics tools to help you pick the best one.",
-  icons: {
-    icon: "/favicon.ico", // favicon
-  },
-  metadataBase: new URL("https://www.trimy.me"), // Replace with your domain later
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
-    canonical: "https://www.trimy.me/blog/01",
+    canonical: "https://trimy.me/blog/01",
   },
   openGraph: {
-    title: "Top 5 URL Shorteners 2025 | Trimify-Blog",
-    description:
-      "Discover the top 5 URL shorteners of 2025 with detailed feature breakdowns, pricing, customization options, and analytics tools to help you pick the best one.",
-    url: "https://www.trimy.me/blog/01",
-    siteName: "Trimify - The Ultimate and Free URL Shortener",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "https://trimy.me/blog/01",
+    siteName: "Trimify",
     images: [
       {
-        url: "/og-image.png", // Recommended: 1200x630 og-image instead of favicon
-        width: 800,
+        url: "/T5BUS.png",
+        width: 600,
         height: 600,
-        alt: "Trimify logo",
+        alt: "Top 5 Best URL Shorteners of 2025 comparison cover",
       },
     ],
     locale: "en-US",
-    type: "website",
+    type: "article",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Top 5 URL Shorteners 2025 | Trimify-Blog",
-    description:
-      "Discover the top 5 URL shorteners of 2025 with detailed feature breakdowns, pricing, customization options, and analytics tools to help you pick the best one.",
-    images: ["/og-image.png"],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/T5BUS.png"],
   },
 };
 
 const page = () => {
+  const articleSchema = createArticleSchema({
+    headline: "Top 5 Best URL Shorteners of 2025",
+    description: DESCRIPTION,
+    url: "https://trimy.me/blog/01",
+    image: "/T5BUS.png",
+  });
+  const breadcrumbSchema = createBreadcrumbSchema([
+    { name: "Home", url: "https://trimy.me" },
+    { name: "Blog", url: "https://trimy.me/blog" },
+    { name: "Top 5 Best URL Shorteners of 2025", url: "https://trimy.me/blog/01" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <div className="md:flex md:justify-end md:m-8   md:float-right gap-4">
         <article className="article  md:w-[60%] flex flex-col gap-6 bg-gray-50 p-4 mt-8 md:mt-0">
           <h1 className="text-4xl font-bold bree-bold text-center">
@@ -59,8 +71,9 @@ const page = () => {
             src="/T5BUS.png"
             width={600}
             height={600}
+            priority
             className="mx-auto mt-2"
-            alt="Why to use short links"
+            alt="Top 5 Best URL Shorteners of 2025 overview graphic"
           />
 
           <p className="roboto-semi text-xl">
@@ -232,9 +245,10 @@ const page = () => {
             </p>
             <Image
               src="/og-image.png"
-              alt="Bitly URL Shortener"
+              alt="Trimify free URL shortener platform preview"
               width={600}
               height={100}
+              loading="lazy"
               className="mx-auto mt-6 w-[400px] h-[280px]"
             />
             <section className="mt-6">
@@ -689,9 +703,10 @@ const page = () => {
             </p>
             <Image
               src="/blink.png"
-              alt="Rebrandly URL Shortener"
+              alt="BL.INK enterprise URL shortener preview"
               width={600}
               height={100}
+              loading="lazy"
               className="mx-auto mt-6 w-[400px] h-[280px]"
             />
             <section className="mt-6">

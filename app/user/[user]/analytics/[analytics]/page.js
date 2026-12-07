@@ -267,7 +267,8 @@ export default function UserUrl() {
                                 src={item.countryFlag}
                                 width={24}
                                 height={24}
-                                alt="flag"
+                                loading="lazy"
+                                alt={`${item.countryName || "Visitor country"} flag`}
                                 className="border border-black"
                               />
                             )}

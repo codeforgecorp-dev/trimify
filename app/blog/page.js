@@ -1,37 +1,30 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, BookOpen, ArrowUpRight, Flame } from "lucide-react";
+import { BookOpen, ArrowUpRight } from "lucide-react";
+import { createBreadcrumbSchema } from "@/app/lib/schema";
+
+const TITLE = "URL Shortener Guides, Tips & Marketing Blog | Trimify";
+const DESCRIPTION =
+  "Read Trimify blog guides on URL shortening, branded links, UTM campaign tracking, QR codes, and link marketing strategies to boost click-through rates.";
 
 export const metadata = {
-  keywords: [
-    "URL shorteners",
-    "URL shortening",
-    "helpful and famous blogs",
-    "Trimify",
-    "free URL shortener",
-    "Trimify blogs",
-    "use cases",
-  ],
-  title: "Famous and Helpful BLOGS | Trimify-Blog",
-  description: "Explore top articles related to URL shortening and link optimization with Trimify.",
-  icons: {
-    icon: "/favicon.ico",
-  },
-  metadataBase: new URL("https://www.trimy.me"),
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
-    canonical: "https://www.trimy.me/blog",
+    canonical: "https://trimy.me/blog",
   },
   openGraph: {
-    title: "Famous and Helpful BLOGS | Trimify-Blog",
-    description: "Explore top articles related to URL shortening and link optimization with Trimify.",
-    siteName: "Trimify - The Ultimate URL Shortener",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "https://trimy.me/blog",
+    siteName: "Trimify",
     images: [
       {
         url: "/og-image.png",
-        width: 800,
-        height: 600,
-        alt: "Trimify logo",
+        width: 1024,
+        height: 1024,
+        alt: "Trimify Link Marketing Blog",
       },
     ],
     locale: "en-US",
@@ -39,8 +32,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Famous and Helpful BLOGS | Trimify-Blog",
-    description: "Explore top articles related to URL shortening and link optimization with Trimify.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["/og-image.png"],
   },
 };
@@ -99,8 +92,18 @@ const articles = [
 ];
 
 const BlogPage = () => {
+  const breadcrumbSchema = createBreadcrumbSchema([
+    { name: "Home", url: "https://trimy.me" },
+    { name: "Blog", url: "https://trimy.me/blog" },
+  ]);
+
   return (
-    <main className="min-h-[calc(100vh-142px)] w-full bg-halftone-warm py-12 px-4 sm:px-6 select-none">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <main className="min-h-[calc(100vh-142px)] w-full bg-halftone-warm py-12 px-4 sm:px-6 select-none">
       <div className="max-w-6xl mx-auto">
         {/* Page Header */}
         <div className="text-center mb-12">
@@ -127,9 +130,11 @@ const BlogPage = () => {
                 {/* Image Container with Top Badge */}
                 <div className="relative border-b-3 border-black bg-black h-48 overflow-hidden">
                   <Image
-                    alt={item.title}
+                    alt={`${item.title} cover image`}
                     src={item.image}
                     fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    loading={idx < 3 ? "eager" : "lazy"}
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <span
@@ -161,6 +166,7 @@ const BlogPage = () => {
                 <span>By: <strong className="text-black font-black">{item.author}</strong></span>
                 <Link
                   href={item.href}
+                  aria-label={`Read ${item.title}`}
                   className="font-bungee text-xs text-black underline hover:text-[#EF4444]"
                 >
                   READ ARTICLE →
@@ -171,6 +177,7 @@ const BlogPage = () => {
         </div>
       </div>
     </main>
+    </>
   );
 };
 

@@ -343,7 +343,7 @@ export default function HeroSection() {
 
                 {/* Display Value */}
                 <div className="p-3.5 bg-white border-2 border-black flex items-center gap-3 shadow-[2px_2px_0px_#000]">
-                  <Image src="/link.png" width={28} height={28} alt="link icon" className="shrink-0" />
+                  <Image src="/link.png" width={28} height={28} loading="lazy" alt="Generated short URL link icon" className="shrink-0" />
                   {toggler ? (
                     <span className="font-bungee text-2xl sm:text-3xl text-[#EF4444]">
                       {Msg} <span className="text-xs text-black font-space">CLICKS</span>

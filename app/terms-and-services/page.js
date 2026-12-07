@@ -1,27 +1,28 @@
-import Script from "next/script";
+import { createBreadcrumbSchema } from "@/app/lib/schema";
+
+const TITLE = "Terms & Services – Acceptable Use & Agreement | Trimify";
+const DESCRIPTION =
+  "Review Trimify Terms and Services covering user eligibility, acceptable use policies, link safety rules, account security, and paid plan terms.";
 
 export const metadata = {
-  title: "Terms & Services | Trimify",
-  description:
-    "Read Trimify's Terms & Services. Understand the rules, user obligations, and policies for using Trimify services safely and responsibly.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
-    canonical: "https://www.trimy.me/terms-and-services",
+    canonical: "https://trimy.me/terms-and-services",
   },
   openGraph: {
-    title: "Terms & Services | Trimify",
-    description:
-      "Official Terms & Services of Trimify. Learn about user obligations, rules, and policies for using Trimify services.",
-    url: "https://www.trimy.me/terms-and-services",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "https://trimy.me/terms-and-services",
     siteName: "Trimify",
+    images: [{ url: "/og-image.png", width: 1024, height: 1024, alt: "Trimify Terms and Services" }],
+    locale: "en-US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Terms & Services | Trimify",
-    description:
-      "Official Terms & Services of Trimify. Learn about user obligations, rules, and policies for using Trimify services.",
-    site: "@trimify",
-    creator: "@trimify",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["/og-image.png"],
   },
   robots: {
@@ -31,27 +32,34 @@ export const metadata = {
 };
 
 const TermsPage = () => {
-  const getStructuredData = () => ({
+  const breadcrumbSchema = createBreadcrumbSchema([
+    { name: "Home", url: "https://trimy.me" },
+    { name: "Terms & Services", url: "https://trimy.me/terms-and-services" },
+  ]);
+
+  const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: "Terms & Services",
-    description:
-      "Official Terms & Services of Trimify. Learn about user obligations, rules, and policies for using Trimify services.",
-    url: "https://www.trimy.me/terms-and-services",
+    description: DESCRIPTION,
+    url: "https://trimy.me/terms-and-services",
     publisher: {
       "@type": "Organization",
       name: "Trimify",
-      url: "https://www.trimy.me",
+      url: "https://trimy.me",
     },
     inLanguage: "en",
-  });
+  };
 
   return (
     <>
-      <Script
-        id="terms-structured-data"
+      <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(getStructuredData()) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <div className="min-h-screen bg-halftone-warm text-black p-4 sm:p-8 md:p-12 select-none">
         <div className="max-w-4xl mx-auto bg-white border-4 border-black shadow-[8px_8px_0px_#000] p-6 sm:p-10 md:p-12">

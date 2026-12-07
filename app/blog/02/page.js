@@ -2,55 +2,65 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import FeedbackSection from "@/app/components/FeedbackSection";
-export const metadata = {
-title: "How to Use URL Shorteners: A Complete Guide | Trimify-Blog",
-description: "Learn how to use URL shorteners to create clean, shareable links. Step-by-step guide on shortening, customizing, and tracking URLs using popular tools like Trimify.",
-keywords: [
-  "URL shortener guide",
-  "how to shorten URLs",
-  "custom short links",
-  "track URL clicks",
-  "Trimify URL shortener",
-  "URL shortening tutorial",
-  "shorten URLs online",
-  "free URL shortener",
-],
+import { createArticleSchema, createBreadcrumbSchema } from "@/app/lib/schema";
 
-  icons: {
-    icon: "/favicon.ico", // favicon
-  },
-  metadataBase: new URL("https://www.trimy.me"), // Replace with your domain later
+const TITLE = "How to Use URL Shorteners: Complete Guide | Trimify Blog";
+const DESCRIPTION =
+  "Learn how to use URL shorteners step by step. Create clean short links, customize branded aliases, generate QR codes, and track clicks with Trimify.";
+
+export const metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
-    canonical: "https://www.trimy.me/blog/02",
+    canonical: "https://trimy.me/blog/02",
   },
   openGraph: {
-    title: "How to Use URL Shorteners: A Complete Guide | Trimify-Blog",
-description: "Learn how to use URL shorteners to create clean, shareable links. Step-by-step guide on shortening, customizing, and tracking URLs using popular tools like Trimify.",
-
-    url: "https://www.trimy.me/blog/02",
-    siteName: "Trimify - The Ultimate and Free URL Shortener",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "https://trimy.me/blog/02",
+    siteName: "Trimify",
     images: [
       {
-        url: "/og-image.png", // Recommended: 1200x630 og-image instead of favicon
-        width: 800,
-        height: 600,
-        alt: "Trimify logo",
+        url: "/HTUUS.png",
+        width: 600,
+        height: 650,
+        alt: "How to Use URL Shorteners step-by-step guide cover",
       },
     ],
     locale: "en-US",
-    type: "website",
+    type: "article",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free vs Premium URL Shorteners | Trimify-Blog",
-    description:
-      "Explore the differences between free and premium URL shorteners. Learn which features matter and why Trimify offers the best value with premium features at no cost.",
-    images: ["/og-image.png"],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/HTUUS.png"],
   },
 };
+
 const page = () => {
+  const articleSchema = createArticleSchema({
+    headline: "How to Use URL Shorteners: A Complete Guide",
+    description: DESCRIPTION,
+    url: "https://trimy.me/blog/02",
+    image: "/HTUUS.png",
+  });
+  const breadcrumbSchema = createBreadcrumbSchema([
+    { name: "Home", url: "https://trimy.me" },
+    { name: "Blog", url: "https://trimy.me/blog" },
+    { name: "How to Use URL Shorteners", url: "https://trimy.me/blog/02" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <div className="md:flex md:justify-end md:m-8   md:float-right gap-4">
         <article className="article  md:w-[60%] flex flex-col gap-6 bg-gray-50 p-4 mt-8 md:mt-0 roboto-semi">
           <h1 className="text-4xl font-bold bree-bold text-center">
@@ -60,8 +70,9 @@ const page = () => {
             src="/HTUUS.png"
             width={600}
             height={650}
+            priority
             className="mx-auto"
-            alt="How to use short links"
+            alt="Step-by-step illustration of how to use URL shorteners"
           />
           <p className="roboto-semi text-lg">
             In this article we will guide you how to use top 5 best URL
@@ -76,8 +87,9 @@ const page = () => {
             src="/og-image.png"
             width={500}
             height={100}
+            loading="lazy"
             className="mx-auto w-[400px] h-[200px]"
-            alt="Trimify"
+            alt="Trimify URL shortener brand preview"
           />
 
           <p className="roboto-semi text-lg">
@@ -151,21 +163,21 @@ const page = () => {
           </p>
           {/* Main Title */}
           <div>
-            <h1 className="text-2xl roboto-bold mb-6 underline">
+            <h2 className="text-2xl roboto-bold mb-6 underline">
               Bitly Usage Guide.
-            </h1>
+            </h2>
             <Image
               src="/bitly.png"
               width={500}
               height={100}
+              loading="lazy"
               className="mx-auto w-[400px] h-[200px]"
-              alt="bitly "
+              alt="Bitly URL shortener interface preview"
             />
-            {/* Section 1: Create Bitly Account */}
             <div className="mt-2">
-              <h2 className="text-xl font-semibold mb-2">
+              <h3 className="text-xl font-semibold mb-2">
                 1. Create a Bitly Account
-              </h2>
+              </h3>
               <ul className="list-disc pl-5 space-y-1">
                 <li>Go to https://bitly.com</li>
                 <li>
